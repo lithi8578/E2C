@@ -1,0 +1,30 @@
+{"id": "c01", "category": "normal", "text": "英文數字亂碼"}
+{"id": "c02", "category": "normal", "text": "今天天氣真好，我們去吃飯吧"}
+{"id": "c03", "category": "normal", "text": "我不想在Linux上設定注音輸入法"}
+{"id": "c04", "category": "normal", "text": "這個終端機工具可以直接複製到剪貼簿"}
+{"id": "c05", "category": "normal", "text": "麻煩幫我看一下這份設計討論紀錄"}
+{"id": "c06", "category": "normal", "text": "晚上回家之前記得去超商領包裹"}
+{"id": "c07", "category": "normal", "text": "我們先用Python寫一個簡單的實驗原型"}
+{"id": "c08", "category": "normal", "text": "如果測試結果不錯，之後再考慮改成C++"}
+{"id": "c09", "category": "normal", "text": "這台電腦的記憶體容量不太夠用"}
+{"id": "c10", "category": "normal", "text": "請問這個資料夾裡面的檔案可以刪除嗎"}
+{"id": "h01", "category": "homophone", "text": "我寫了一個程式"}
+{"id": "h02", "category": "homophone", "text": "我想去這個城市旅遊"}
+{"id": "h03", "category": "homophone", "text": "這樣做根本不可能成事"}
+{"id": "h04", "category": "homophone", "text": "這個軟體的預設值需要調整一下"}
+{"id": "h05", "category": "homophone", "text": "我再確認一次你在不在辦公室"}
+{"id": "h06", "category": "homophone", "text": "他的簡報做得非常清楚"}
+{"id": "h07", "category": "homophone", "text": "這個帳號沒有修改檔案的權限"}
+{"id": "h08", "category": "homophone", "text": "我們明天要開始進行系統整合測試"}
+{"id": "h09", "category": "homophone", "text": "這個指令會直接執行背景服務"}
+{"id": "h10", "category": "homophone", "text": "請把錯誤訊息截圖傳給我"}
+{"id": "r01", "category": "rare_or_mixed", "text": "先跑`git status`確認目前的分支狀態"}
+{"id": "r02", "category": "rare_or_mixed", "text": "用`OSC 52`就可以跨SSH複製中文字"}
+{"id": "r03", "category": "rare_or_mixed", "text": "這段文字編碼格式必須是`UTF-8`才不會亂碼"}
+{"id": "r04", "category": "rare_or_mixed", "text": "陳冠宇明天要去新竹科學園區面試"}
+{"id": "r05", "category": "rare_or_mixed", "text": "這家滷肉飯和貢丸湯在巷子口很有名"}
+{"id": "r06", "category": "rare_or_mixed", "text": "他把伺服器架在樹莓派上跑了一整年"}
+{"id": "r07", "category": "rare_or_mixed", "text": "這篇文章的邏輯非常嚴謹，沒有漏洞"}
+{"id": "r08", "category": "rare_or_mixed", "text": "下禮拜三要交機器學習的期中報告"}
+{"id": "r09", "category": "rare_or_mixed", "text": "遇到相容性問題的時候先查官方文件"}
+{"id": "r10", "category": "rare_or_mixed", "text": "把候選詞放進模型裡算出對數機率再排序"}

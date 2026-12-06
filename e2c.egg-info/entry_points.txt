@@ -1,0 +1,2 @@
+[console_scripts]
+e2c = e2c.cli:main

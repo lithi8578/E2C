@@ -1,0 +1,15 @@
+README.md
+pyproject.toml
+e2c/__init__.py
+e2c/chewing_engine.py
+e2c/cli.py
+e2c/clipboard.py
+e2c/keymap.py
+e2c/parser.py
+e2c.egg-info/PKG-INFO
+e2c.egg-info/SOURCES.txt
+e2c.egg-info/dependency_links.txt
+e2c.egg-info/entry_points.txt
+e2c.egg-info/requires.txt
+e2c.egg-info/top_level.txt
+tests/test_phase0.py

@@ -1,0 +1,13 @@
+Metadata-Version: 2.4
+Name: e2c
+Version: 0.1.0
+Summary: Zhuyin ASCII keystrokes to Traditional Chinese terminal tool & experiment suite
+Requires-Python: >=3.10
+Provides-Extra: dataset
+Requires-Dist: pypinyin>=0.51; extra == "dataset"
+Provides-Extra: g2pw
+Requires-Dist: g2pw>=0.1.1; extra == "g2pw"
+Provides-Extra: lm
+Requires-Dist: llama-cpp-python>=0.2.90; extra == "lm"
+Provides-Extra: dev
+Requires-Dist: pytest>=8.0; extra == "dev"

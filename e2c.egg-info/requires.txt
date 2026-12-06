@@ -1,0 +1,12 @@
+
+[dataset]
+pypinyin>=0.51
+
+[dev]
+pytest>=8.0
+
+[g2pw]
+g2pw>=0.1.1
+
+[lm]
+llama-cpp-python>=0.2.90

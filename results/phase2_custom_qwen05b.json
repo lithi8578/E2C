@@ -1,0 +1,3316 @@
+{
+  "model_path": "models/qwen2.5-0.5b-instruct-q4_k_m.gguf",
+  "prefix": "\n",
+  "load_time_ms": 184.75,
+  "sentences_tested": 16,
+  "gold_wins": 16,
+  "gold_win_rate": 1.0,
+  "avg_latency_ms": 97.52,
+  "median_latency_ms": 104.19,
+  "correct_char_surprisal_mean": 4.7853,
+  "wrong_char_surprisal_mean": 9.228,
+  "threshold_scan": [
+    {
+      "threshold": 2.0,
+      "wrong_recall": 1.0,
+      "correct_false_positive": 0.8599
+    },
+    {
+      "threshold": 3.0,
+      "wrong_recall": 0.9655,
+      "correct_false_positive": 0.7971
+    },
+    {
+      "threshold": 4.0,
+      "wrong_recall": 0.931,
+      "correct_false_positive": 0.7053
+    },
+    {
+      "threshold": 5.0,
+      "wrong_recall": 0.8966,
+      "correct_false_positive": 0.5942
+    },
+    {
+      "threshold": 6.0,
+      "wrong_recall": 0.8966,
+      "correct_false_positive": 0.5314
+    },
+    {
+      "threshold": 7.0,
+      "wrong_recall": 0.8276,
+      "correct_false_positive": 0.4396
+    },
+    {
+      "threshold": 8.0,
+      "wrong_recall": 0.7241,
+      "correct_false_positive": 0.3623
+    },
+    {
+      "threshold": 10.0,
+      "wrong_recall": 0.5172,
+      "correct_false_positive": 0.2754
+    }
+  ],
+  "details": [
+    {
+      "id": "c03",
+      "category": "normal",
+      "gold": "我不想在Linux上設定注音輸入法",
+      "pred": "我不想再Linux上設定注音輸入法",
+      "gold_logprob": -76.645,
+      "pred_logprob": -85.144,
+      "gold_wins": true,
+      "pred_elapsed_ms": 109.5,
+      "chars": [
+        {
+          "idx": 0,
+          "char": "我",
+          "gold_char": "我",
+          "is_wrong": false,
+          "surprisal": 6.6829,
+          "span_surprisal": 20.0487,
+          "is_merged_token": true,
+          "token_char_span": [
+            0,
+            3
+          ]
+        },
+        {
+          "idx": 1,
+          "char": "不",
+          "gold_char": "不",
+          "is_wrong": false,
+          "surprisal": 6.6829,
+          "span_surprisal": 20.0487,
+          "is_merged_token": true,
+          "token_char_span": [
+            0,
+            3
+          ]
+        },
+        {
+          "idx": 2,
+          "char": "想",
+          "gold_char": "想",
+          "is_wrong": false,
+          "surprisal": 6.6829,
+          "span_surprisal": 20.0487,
+          "is_merged_token": true,
+          "token_char_span": [
+            0,
+            3
+          ]
+        },
+        {
+          "idx": 3,
+          "char": "再",
+          "gold_char": "在",
+          "is_wrong": true,
+          "surprisal": 2.8414,
+          "span_surprisal": 2.8414,
+          "is_merged_token": false,
+          "token_char_span": [
+            3,
+            4
+          ]
+        },
+        {
+          "idx": 4,
+          "char": "L",
+          "gold_char": "L",
+          "is_wrong": false,
+          "surprisal": 3.1248,
+          "span_surprisal": 15.6241,
+          "is_merged_token": true,
+          "token_char_span": [
+            4,
+            9
+          ]
+        },
+        {
+          "idx": 5,
+          "char": "i",
+          "gold_char": "i",
+          "is_wrong": false,
+          "surprisal": 3.1248,
+          "span_surprisal": 15.6241,
+          "is_merged_token": true,
+          "token_char_span": [
+            4,
+            9
+          ]
+        },
+        {
+          "idx": 6,
+          "char": "n",
+          "gold_char": "n",
+          "is_wrong": false,
+          "surprisal": 3.1248,
+          "span_surprisal": 15.6241,
+          "is_merged_token": true,
+          "token_char_span": [
+            4,
+            9
+          ]
+        },
+        {
+          "idx": 7,
+          "char": "u",
+          "gold_char": "u",
+          "is_wrong": false,
+          "surprisal": 3.1248,
+          "span_surprisal": 15.6241,
+          "is_merged_token": true,
+          "token_char_span": [
+            4,
+            9
+          ]
+        },
+        {
+          "idx": 8,
+          "char": "x",
+          "gold_char": "x",
+          "is_wrong": false,
+          "surprisal": 3.1248,
+          "span_surprisal": 15.6241,
+          "is_merged_token": true,
+          "token_char_span": [
+            4,
+            9
+          ]
+        },
+        {
+          "idx": 9,
+          "char": "上",
+          "gold_char": "上",
+          "is_wrong": false,
+          "surprisal": 2.4073,
+          "span_surprisal": 2.4073,
+          "is_merged_token": false,
+          "token_char_span": [
+            9,
+            10
+          ]
+        },
+        {
+          "idx": 10,
+          "char": "設",
+          "gold_char": "設",
+          "is_wrong": false,
+          "surprisal": 7.9414,
+          "span_surprisal": 15.8827,
+          "is_merged_token": true,
+          "token_char_span": [
+            10,
+            12
+          ]
+        },
+        {
+          "idx": 11,
+          "char": "定",
+          "gold_char": "定",
+          "is_wrong": false,
+          "surprisal": 7.9414,
+          "span_surprisal": 15.8827,
+          "is_merged_token": true,
+          "token_char_span": [
+            10,
+            12
+          ]
+        },
+        {
+          "idx": 12,
+          "char": "注",
+          "gold_char": "注",
+          "is_wrong": false,
+          "surprisal": 11.4929,
+          "span_surprisal": 11.4929,
+          "is_merged_token": false,
+          "token_char_span": [
+            12,
+            13
+          ]
+        },
+        {
+          "idx": 13,
+          "char": "音",
+          "gold_char": "音",
+          "is_wrong": false,
+          "surprisal": 6.5376,
+          "span_surprisal": 6.5376,
+          "is_merged_token": false,
+          "token_char_span": [
+            13,
+            14
+          ]
+        },
+        {
+          "idx": 14,
+          "char": "輸",
+          "gold_char": "輸",
+          "is_wrong": false,
+          "surprisal": 7.4607,
+          "span_surprisal": 7.4607,
+          "is_merged_token": false,
+          "token_char_span": [
+            14,
+            15
+          ]
+        },
+        {
+          "idx": 15,
+          "char": "入",
+          "gold_char": "入",
+          "is_wrong": false,
+          "surprisal": 0.1913,
+          "span_surprisal": 0.1913,
+          "is_merged_token": false,
+          "token_char_span": [
+            15,
+            16
+          ]
+        },
+        {
+          "idx": 16,
+          "char": "法",
+          "gold_char": "法",
+          "is_wrong": false,
+          "surprisal": 2.6574,
+          "span_surprisal": 2.6574,
+          "is_merged_token": false,
+          "token_char_span": [
+            16,
+            17
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c07",
+      "category": "normal",
+      "gold": "我們先用Python寫一個簡單的實驗原型",
+      "pred": "我們先用Python血衣各簡單的實驗圓形",
+      "gold_logprob": -52.3819,
+      "pred_logprob": -94.2941,
+      "gold_wins": true,
+      "pred_elapsed_ms": 112.4,
+      "chars": [
+        {
+          "idx": 0,
+          "char": "我",
+          "gold_char": "我",
+          "is_wrong": false,
+          "surprisal": 8.5309,
+          "span_surprisal": 17.0618,
+          "is_merged_token": true,
+          "token_char_span": [
+            0,
+            2
+          ]
+        },
+        {
+          "idx": 1,
+          "char": "們",
+          "gold_char": "們",
+          "is_wrong": false,
+          "surprisal": 8.5309,
+          "span_surprisal": 17.0618,
+          "is_merged_token": true,
+          "token_char_span": [
+            0,
+            2
+          ]
+        },
+        {
+          "idx": 2,
+          "char": "先",
+          "gold_char": "先",
+          "is_wrong": false,
+          "surprisal": 5.511,
+          "span_surprisal": 5.511,
+          "is_merged_token": false,
+          "token_char_span": [
+            2,
+            3
+          ]
+        },
+        {
+          "idx": 3,
+          "char": "用",
+          "gold_char": "用",
+          "is_wrong": false,
+          "surprisal": 4.9615,
+          "span_surprisal": 4.9615,
+          "is_merged_token": false,
+          "token_char_span": [
+            3,
+            4
+          ]
+        },
+        {
+          "idx": 4,
+          "char": "P",
+          "gold_char": "P",
+          "is_wrong": false,
+          "surprisal": 0.6225,
+          "span_surprisal": 3.7351,
+          "is_merged_token": true,
+          "token_char_span": [
+            4,
+            10
+          ]
+        },
+        {
+          "idx": 5,
+          "char": "y",
+          "gold_char": "y",
+          "is_wrong": false,
+          "surprisal": 0.6225,
+          "span_surprisal": 3.7351,
+          "is_merged_token": true,
+          "token_char_span": [
+            4,
+            10
+          ]
+        },
+        {
+          "idx": 6,
+          "char": "t",
+          "gold_char": "t",
+          "is_wrong": false,
+          "surprisal": 0.6225,
+          "span_surprisal": 3.7351,
+          "is_merged_token": true,
+          "token_char_span": [
+            4,
+            10
+          ]
+        },
+        {
+          "idx": 7,
+          "char": "h",
+          "gold_char": "h",
+          "is_wrong": false,
+          "surprisal": 0.6225,
+          "span_surprisal": 3.7351,
+          "is_merged_token": true,
+          "token_char_span": [
+            4,
+            10
+          ]
+        },
+        {
+          "idx": 8,
+          "char": "o",
+          "gold_char": "o",
+          "is_wrong": false,
+          "surprisal": 0.6225,
+          "span_surprisal": 3.7351,
+          "is_merged_token": true,
+          "token_char_span": [
+            4,
+            10
+          ]
+        },
+        {
+          "idx": 9,
+          "char": "n",
+          "gold_char": "n",
+          "is_wrong": false,
+          "surprisal": 0.6225,
+          "span_surprisal": 3.7351,
+          "is_merged_token": true,
+          "token_char_span": [
+            4,
+            10
+          ]
+        },
+        {
+          "idx": 10,
+          "char": "血",
+          "gold_char": "寫",
+          "is_wrong": true,
+          "surprisal": 13.9522,
+          "span_surprisal": 13.9522,
+          "is_merged_token": false,
+          "token_char_span": [
+            10,
+            11
+          ]
+        },
+        {
+          "idx": 11,
+          "char": "衣",
+          "gold_char": "一",
+          "is_wrong": true,
+          "surprisal": 9.6605,
+          "span_surprisal": 9.6605,
+          "is_merged_token": false,
+          "token_char_span": [
+            11,
+            12
+          ]
+        },
+        {
+          "idx": 12,
+          "char": "各",
+          "gold_char": "個",
+          "is_wrong": true,
+          "surprisal": 9.0594,
+          "span_surprisal": 9.0594,
+          "is_merged_token": false,
+          "token_char_span": [
+            12,
+            13
+          ]
+        },
+        {
+          "idx": 13,
+          "char": "簡",
+          "gold_char": "簡",
+          "is_wrong": false,
+          "surprisal": 4.149,
+          "span_surprisal": 8.298,
+          "is_merged_token": true,
+          "token_char_span": [
+            13,
+            15
+          ]
+        },
+        {
+          "idx": 14,
+          "char": "單",
+          "gold_char": "單",
+          "is_wrong": false,
+          "surprisal": 4.149,
+          "span_surprisal": 8.298,
+          "is_merged_token": true,
+          "token_char_span": [
+            13,
+            15
+          ]
+        },
+        {
+          "idx": 15,
+          "char": "的",
+          "gold_char": "的",
+          "is_wrong": false,
+          "surprisal": 1.4765,
+          "span_surprisal": 1.4765,
+          "is_merged_token": false,
+          "token_char_span": [
+            15,
+            16
+          ]
+        },
+        {
+          "idx": 16,
+          "char": "實",
+          "gold_char": "實",
+          "is_wrong": false,
+          "surprisal": 3.6503,
+          "span_surprisal": 3.6503,
+          "is_merged_token": false,
+          "token_char_span": [
+            16,
+            17
+          ]
+        },
+        {
+          "idx": 17,
+          "char": "驗",
+          "gold_char": "驗",
+          "is_wrong": false,
+          "surprisal": 2.4092,
+          "span_surprisal": 2.4092,
+          "is_merged_token": false,
+          "token_char_span": [
+            17,
+            18
+          ]
+        },
+        {
+          "idx": 18,
+          "char": "圓",
+          "gold_char": "原",
+          "is_wrong": true,
+          "surprisal": 11.5103,
+          "span_surprisal": 11.5103,
+          "is_merged_token": false,
+          "token_char_span": [
+            18,
+            19
+          ]
+        },
+        {
+          "idx": 19,
+          "char": "形",
+          "gold_char": "型",
+          "is_wrong": true,
+          "surprisal": 3.0082,
+          "span_surprisal": 3.0082,
+          "is_merged_token": false,
+          "token_char_span": [
+            19,
+            20
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c08",
+      "category": "normal",
+      "gold": "如果測試結果不錯，之後再考慮改成C++",
+      "pred": "如果測試結果部錯，之後在考慮改成C++",
+      "gold_logprob": -70.5191,
+      "pred_logprob": -91.5801,
+      "gold_wins": true,
+      "pred_elapsed_ms": 106.16,
+      "chars": [
+        {
+          "idx": 0,
+          "char": "如",
+          "gold_char": "如",
+          "is_wrong": false,
+          "surprisal": 5.1315,
+          "span_surprisal": 10.2631,
+          "is_merged_token": true,
+          "token_char_span": [
+            0,
+            2
+          ]
+        },
+        {
+          "idx": 1,
+          "char": "果",
+          "gold_char": "果",
+          "is_wrong": false,
+          "surprisal": 5.1315,
+          "span_surprisal": 10.2631,
+          "is_merged_token": true,
+          "token_char_span": [
+            0,
+            2
+          ]
+        },
+        {
+          "idx": 2,
+          "char": "測",
+          "gold_char": "測",
+          "is_wrong": false,
+          "surprisal": 15.1678,
+          "span_surprisal": 15.1678,
+          "is_merged_token": false,
+          "token_char_span": [
+            2,
+            3
+          ]
+        },
+        {
+          "idx": 3,
+          "char": "試",
+          "gold_char": "試",
+          "is_wrong": false,
+          "surprisal": 2.2742,
+          "span_surprisal": 2.2742,
+          "is_merged_token": false,
+          "token_char_span": [
+            3,
+            4
+          ]
+        },
+        {
+          "idx": 4,
+          "char": "結",
+          "gold_char": "結",
+          "is_wrong": false,
+          "surprisal": 1.4897,
+          "span_surprisal": 2.9793,
+          "is_merged_token": true,
+          "token_char_span": [
+            4,
+            6
+          ]
+        },
+        {
+          "idx": 5,
+          "char": "果",
+          "gold_char": "果",
+          "is_wrong": false,
+          "surprisal": 1.4897,
+          "span_surprisal": 2.9793,
+          "is_merged_token": true,
+          "token_char_span": [
+            4,
+            6
+          ]
+        },
+        {
+          "idx": 6,
+          "char": "部",
+          "gold_char": "不",
+          "is_wrong": true,
+          "surprisal": 10.3445,
+          "span_surprisal": 10.3445,
+          "is_merged_token": false,
+          "token_char_span": [
+            6,
+            7
+          ]
+        },
+        {
+          "idx": 7,
+          "char": "錯",
+          "gold_char": "錯",
+          "is_wrong": false,
+          "surprisal": 8.4039,
+          "span_surprisal": 8.4039,
+          "is_merged_token": false,
+          "token_char_span": [
+            7,
+            8
+          ]
+        },
+        {
+          "idx": 8,
+          "char": "，",
+          "gold_char": "，",
+          "is_wrong": false,
+          "surprisal": 4.1106,
+          "span_surprisal": 4.1106,
+          "is_merged_token": false,
+          "token_char_span": [
+            8,
+            9
+          ]
+        },
+        {
+          "idx": 9,
+          "char": "之",
+          "gold_char": "之",
+          "is_wrong": false,
+          "surprisal": 4.4216,
+          "span_surprisal": 8.8431,
+          "is_merged_token": true,
+          "token_char_span": [
+            9,
+            11
+          ]
+        },
+        {
+          "idx": 10,
+          "char": "後",
+          "gold_char": "後",
+          "is_wrong": false,
+          "surprisal": 4.4216,
+          "span_surprisal": 8.8431,
+          "is_merged_token": true,
+          "token_char_span": [
+            9,
+            11
+          ]
+        },
+        {
+          "idx": 11,
+          "char": "在",
+          "gold_char": "再",
+          "is_wrong": true,
+          "surprisal": 4.8322,
+          "span_surprisal": 4.8322,
+          "is_merged_token": false,
+          "token_char_span": [
+            11,
+            12
+          ]
+        },
+        {
+          "idx": 12,
+          "char": "考",
+          "gold_char": "考",
+          "is_wrong": false,
+          "surprisal": 3.3812,
+          "span_surprisal": 6.7623,
+          "is_merged_token": true,
+          "token_char_span": [
+            12,
+            14
+          ]
+        },
+        {
+          "idx": 13,
+          "char": "慮",
+          "gold_char": "慮",
+          "is_wrong": false,
+          "surprisal": 3.3812,
+          "span_surprisal": 6.7623,
+          "is_merged_token": true,
+          "token_char_span": [
+            12,
+            14
+          ]
+        },
+        {
+          "idx": 14,
+          "char": "改",
+          "gold_char": "改",
+          "is_wrong": false,
+          "surprisal": 3.8308,
+          "span_surprisal": 7.6616,
+          "is_merged_token": true,
+          "token_char_span": [
+            14,
+            16
+          ]
+        },
+        {
+          "idx": 15,
+          "char": "成",
+          "gold_char": "成",
+          "is_wrong": false,
+          "surprisal": 3.8308,
+          "span_surprisal": 7.6616,
+          "is_merged_token": true,
+          "token_char_span": [
+            14,
+            16
+          ]
+        },
+        {
+          "idx": 16,
+          "char": "C",
+          "gold_char": "C",
+          "is_wrong": false,
+          "surprisal": 7.976,
+          "span_surprisal": 7.976,
+          "is_merged_token": false,
+          "token_char_span": [
+            16,
+            17
+          ]
+        },
+        {
+          "idx": 17,
+          "char": "+",
+          "gold_char": "+",
+          "is_wrong": false,
+          "surprisal": 0.9807,
+          "span_surprisal": 1.9615,
+          "is_merged_token": true,
+          "token_char_span": [
+            17,
+            19
+          ]
+        },
+        {
+          "idx": 18,
+          "char": "+",
+          "gold_char": "+",
+          "is_wrong": false,
+          "surprisal": 0.9807,
+          "span_surprisal": 1.9615,
+          "is_merged_token": true,
+          "token_char_span": [
+            17,
+            19
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c09",
+      "category": "normal",
+      "gold": "這台電腦的記憶體容量不太夠用",
+      "pred": "這台電腦的記憶體容量部太夠用",
+      "gold_logprob": -51.5746,
+      "pred_logprob": -75.7109,
+      "gold_wins": true,
+      "pred_elapsed_ms": 102.21,
+      "chars": [
+        {
+          "idx": 0,
+          "char": "這",
+          "gold_char": "這",
+          "is_wrong": false,
+          "surprisal": 13.9893,
+          "span_surprisal": 13.9893,
+          "is_merged_token": false,
+          "token_char_span": [
+            0,
+            1
+          ]
+        },
+        {
+          "idx": 1,
+          "char": "台",
+          "gold_char": "台",
+          "is_wrong": false,
+          "surprisal": 7.3395,
+          "span_surprisal": 7.3395,
+          "is_merged_token": false,
+          "token_char_span": [
+            1,
+            2
+          ]
+        },
+        {
+          "idx": 2,
+          "char": "電",
+          "gold_char": "電",
+          "is_wrong": false,
+          "surprisal": 2.1153,
+          "span_surprisal": 4.2305,
+          "is_merged_token": true,
+          "token_char_span": [
+            2,
+            4
+          ]
+        },
+        {
+          "idx": 3,
+          "char": "腦",
+          "gold_char": "腦",
+          "is_wrong": false,
+          "surprisal": 2.1153,
+          "span_surprisal": 4.2305,
+          "is_merged_token": true,
+          "token_char_span": [
+            2,
+            4
+          ]
+        },
+        {
+          "idx": 4,
+          "char": "的",
+          "gold_char": "的",
+          "is_wrong": false,
+          "surprisal": 1.873,
+          "span_surprisal": 1.873,
+          "is_merged_token": false,
+          "token_char_span": [
+            4,
+            5
+          ]
+        },
+        {
+          "idx": 5,
+          "char": "記",
+          "gold_char": "記",
+          "is_wrong": false,
+          "surprisal": 5.1672,
+          "span_surprisal": 5.1672,
+          "is_merged_token": false,
+          "token_char_span": [
+            5,
+            6
+          ]
+        },
+        {
+          "idx": 6,
+          "char": "憶",
+          "gold_char": "憶",
+          "is_wrong": false,
+          "surprisal": 0.0102,
+          "span_surprisal": 0.0102,
+          "is_merged_token": false,
+          "token_char_span": [
+            6,
+            7
+          ]
+        },
+        {
+          "idx": 7,
+          "char": "體",
+          "gold_char": "體",
+          "is_wrong": false,
+          "surprisal": 0.4538,
+          "span_surprisal": 0.4538,
+          "is_merged_token": false,
+          "token_char_span": [
+            7,
+            8
+          ]
+        },
+        {
+          "idx": 8,
+          "char": "容",
+          "gold_char": "容",
+          "is_wrong": false,
+          "surprisal": 0.6702,
+          "span_surprisal": 1.3404,
+          "is_merged_token": true,
+          "token_char_span": [
+            8,
+            10
+          ]
+        },
+        {
+          "idx": 9,
+          "char": "量",
+          "gold_char": "量",
+          "is_wrong": false,
+          "surprisal": 0.6702,
+          "span_surprisal": 1.3404,
+          "is_merged_token": true,
+          "token_char_span": [
+            8,
+            10
+          ]
+        },
+        {
+          "idx": 10,
+          "char": "部",
+          "gold_char": "不",
+          "is_wrong": true,
+          "surprisal": 16.9887,
+          "span_surprisal": 16.9887,
+          "is_merged_token": false,
+          "token_char_span": [
+            10,
+            11
+          ]
+        },
+        {
+          "idx": 11,
+          "char": "太",
+          "gold_char": "太",
+          "is_wrong": false,
+          "surprisal": 14.5055,
+          "span_surprisal": 14.5055,
+          "is_merged_token": false,
+          "token_char_span": [
+            11,
+            12
+          ]
+        },
+        {
+          "idx": 12,
+          "char": "夠",
+          "gold_char": "夠",
+          "is_wrong": false,
+          "surprisal": 6.6059,
+          "span_surprisal": 6.6059,
+          "is_merged_token": false,
+          "token_char_span": [
+            12,
+            13
+          ]
+        },
+        {
+          "idx": 13,
+          "char": "用",
+          "gold_char": "用",
+          "is_wrong": false,
+          "surprisal": 3.207,
+          "span_surprisal": 3.207,
+          "is_merged_token": false,
+          "token_char_span": [
+            13,
+            14
+          ]
+        }
+      ]
+    },
+    {
+      "id": "h01",
+      "category": "homophone",
+      "gold": "我寫了一個程式",
+      "pred": "我寫了一各城市",
+      "gold_logprob": -31.7705,
+      "pred_logprob": -52.9882,
+      "gold_wins": true,
+      "pred_elapsed_ms": 54.56,
+      "chars": [
+        {
+          "idx": 0,
+          "char": "我",
+          "gold_char": "我",
+          "is_wrong": false,
+          "surprisal": 13.0064,
+          "span_surprisal": 13.0064,
+          "is_merged_token": false,
+          "token_char_span": [
+            0,
+            1
+          ]
+        },
+        {
+          "idx": 1,
+          "char": "寫",
+          "gold_char": "寫",
+          "is_wrong": false,
+          "surprisal": 12.804,
+          "span_surprisal": 12.804,
+          "is_merged_token": false,
+          "token_char_span": [
+            1,
+            2
+          ]
+        },
+        {
+          "idx": 2,
+          "char": "了",
+          "gold_char": "了",
+          "is_wrong": false,
+          "surprisal": 0.5946,
+          "span_surprisal": 1.1892,
+          "is_merged_token": true,
+          "token_char_span": [
+            2,
+            4
+          ]
+        },
+        {
+          "idx": 3,
+          "char": "一",
+          "gold_char": "一",
+          "is_wrong": false,
+          "surprisal": 0.5946,
+          "span_surprisal": 1.1892,
+          "is_merged_token": true,
+          "token_char_span": [
+            2,
+            4
+          ]
+        },
+        {
+          "idx": 4,
+          "char": "各",
+          "gold_char": "個",
+          "is_wrong": true,
+          "surprisal": 16.0861,
+          "span_surprisal": 16.0861,
+          "is_merged_token": false,
+          "token_char_span": [
+            4,
+            5
+          ]
+        },
+        {
+          "idx": 5,
+          "char": "城",
+          "gold_char": "程",
+          "is_wrong": true,
+          "surprisal": 4.9512,
+          "span_surprisal": 9.9025,
+          "is_merged_token": true,
+          "token_char_span": [
+            5,
+            7
+          ]
+        },
+        {
+          "idx": 6,
+          "char": "市",
+          "gold_char": "式",
+          "is_wrong": true,
+          "surprisal": 4.9512,
+          "span_surprisal": 9.9025,
+          "is_merged_token": true,
+          "token_char_span": [
+            5,
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "id": "h02",
+      "category": "homophone",
+      "gold": "我想去這個城市旅遊",
+      "pred": "我想去這各城市旅遊",
+      "gold_logprob": -42.813,
+      "pred_logprob": -58.4959,
+      "gold_wins": true,
+      "pred_elapsed_ms": 64.77,
+      "chars": [
+        {
+          "idx": 0,
+          "char": "我",
+          "gold_char": "我",
+          "is_wrong": false,
+          "surprisal": 7.8849,
+          "span_surprisal": 15.7699,
+          "is_merged_token": true,
+          "token_char_span": [
+            0,
+            2
+          ]
+        },
+        {
+          "idx": 1,
+          "char": "想",
+          "gold_char": "想",
+          "is_wrong": false,
+          "surprisal": 7.8849,
+          "span_surprisal": 15.7699,
+          "is_merged_token": true,
+          "token_char_span": [
+            0,
+            2
+          ]
+        },
+        {
+          "idx": 2,
+          "char": "去",
+          "gold_char": "去",
+          "is_wrong": false,
+          "surprisal": 4.5819,
+          "span_surprisal": 4.5819,
+          "is_merged_token": false,
+          "token_char_span": [
+            2,
+            3
+          ]
+        },
+        {
+          "idx": 3,
+          "char": "這",
+          "gold_char": "這",
+          "is_wrong": false,
+          "surprisal": 15.7026,
+          "span_surprisal": 15.7026,
+          "is_merged_token": false,
+          "token_char_span": [
+            3,
+            4
+          ]
+        },
+        {
+          "idx": 4,
+          "char": "各",
+          "gold_char": "個",
+          "is_wrong": true,
+          "surprisal": 12.1493,
+          "span_surprisal": 12.1493,
+          "is_merged_token": false,
+          "token_char_span": [
+            4,
+            5
+          ]
+        },
+        {
+          "idx": 5,
+          "char": "城",
+          "gold_char": "城",
+          "is_wrong": false,
+          "surprisal": 2.7142,
+          "span_surprisal": 5.4284,
+          "is_merged_token": true,
+          "token_char_span": [
+            5,
+            7
+          ]
+        },
+        {
+          "idx": 6,
+          "char": "市",
+          "gold_char": "市",
+          "is_wrong": false,
+          "surprisal": 2.7142,
+          "span_surprisal": 5.4284,
+          "is_merged_token": true,
+          "token_char_span": [
+            5,
+            7
+          ]
+        },
+        {
+          "idx": 7,
+          "char": "旅",
+          "gold_char": "旅",
+          "is_wrong": false,
+          "surprisal": 2.432,
+          "span_surprisal": 4.8639,
+          "is_merged_token": true,
+          "token_char_span": [
+            7,
+            9
+          ]
+        },
+        {
+          "idx": 8,
+          "char": "遊",
+          "gold_char": "遊",
+          "is_wrong": false,
+          "surprisal": 2.432,
+          "span_surprisal": 4.8639,
+          "is_merged_token": true,
+          "token_char_span": [
+            7,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "id": "h03",
+      "category": "homophone",
+      "gold": "這樣做根本不可能成事",
+      "pred": "這樣作根本不可能城市",
+      "gold_logprob": -39.7907,
+      "pred_logprob": -46.7396,
+      "gold_wins": true,
+      "pred_elapsed_ms": 52.65,
+      "chars": [
+        {
+          "idx": 0,
+          "char": "這",
+          "gold_char": "這",
+          "is_wrong": false,
+          "surprisal": 7.5173,
+          "span_surprisal": 15.0347,
+          "is_merged_token": true,
+          "token_char_span": [
+            0,
+            2
+          ]
+        },
+        {
+          "idx": 1,
+          "char": "樣",
+          "gold_char": "樣",
+          "is_wrong": false,
+          "surprisal": 7.5173,
+          "span_surprisal": 15.0347,
+          "is_merged_token": true,
+          "token_char_span": [
+            0,
+            2
+          ]
+        },
+        {
+          "idx": 2,
+          "char": "作",
+          "gold_char": "做",
+          "is_wrong": true,
+          "surprisal": 6.0635,
+          "span_surprisal": 6.0635,
+          "is_merged_token": false,
+          "token_char_span": [
+            2,
+            3
+          ]
+        },
+        {
+          "idx": 3,
+          "char": "根",
+          "gold_char": "根",
+          "is_wrong": false,
+          "surprisal": 4.2644,
+          "span_surprisal": 8.5289,
+          "is_merged_token": true,
+          "token_char_span": [
+            3,
+            5
+          ]
+        },
+        {
+          "idx": 4,
+          "char": "本",
+          "gold_char": "本",
+          "is_wrong": false,
+          "surprisal": 4.2644,
+          "span_surprisal": 8.5289,
+          "is_merged_token": true,
+          "token_char_span": [
+            3,
+            5
+          ]
+        },
+        {
+          "idx": 5,
+          "char": "不",
+          "gold_char": "不",
+          "is_wrong": false,
+          "surprisal": 1.2827,
+          "span_surprisal": 3.8482,
+          "is_merged_token": true,
+          "token_char_span": [
+            5,
+            8
+          ]
+        },
+        {
+          "idx": 6,
+          "char": "可",
+          "gold_char": "可",
+          "is_wrong": false,
+          "surprisal": 1.2827,
+          "span_surprisal": 3.8482,
+          "is_merged_token": true,
+          "token_char_span": [
+            5,
+            8
+          ]
+        },
+        {
+          "idx": 7,
+          "char": "能",
+          "gold_char": "能",
+          "is_wrong": false,
+          "surprisal": 1.2827,
+          "span_surprisal": 3.8482,
+          "is_merged_token": true,
+          "token_char_span": [
+            5,
+            8
+          ]
+        },
+        {
+          "idx": 8,
+          "char": "城",
+          "gold_char": "成",
+          "is_wrong": true,
+          "surprisal": 6.6322,
+          "span_surprisal": 13.2643,
+          "is_merged_token": true,
+          "token_char_span": [
+            8,
+            10
+          ]
+        },
+        {
+          "idx": 9,
+          "char": "市",
+          "gold_char": "事",
+          "is_wrong": true,
+          "surprisal": 6.6322,
+          "span_surprisal": 13.2643,
+          "is_merged_token": true,
+          "token_char_span": [
+            8,
+            10
+          ]
+        }
+      ]
+    },
+    {
+      "id": "h05",
+      "category": "homophone",
+      "gold": "我再確認一次你在不在辦公室",
+      "pred": "我在確認一次你在部在辦公室",
+      "gold_logprob": -61.6751,
+      "pred_logprob": -78.1825,
+      "gold_wins": true,
+      "pred_elapsed_ms": 89.56,
+      "chars": [
+        {
+          "idx": 0,
+          "char": "我",
+          "gold_char": "我",
+          "is_wrong": false,
+          "surprisal": 9.8639,
+          "span_surprisal": 19.7278,
+          "is_merged_token": true,
+          "token_char_span": [
+            0,
+            2
+          ]
+        },
+        {
+          "idx": 1,
+          "char": "在",
+          "gold_char": "再",
+          "is_wrong": true,
+          "surprisal": 9.8639,
+          "span_surprisal": 19.7278,
+          "is_merged_token": true,
+          "token_char_span": [
+            0,
+            2
+          ]
+        },
+        {
+          "idx": 2,
+          "char": "確",
+          "gold_char": "確",
+          "is_wrong": false,
+          "surprisal": 7.9073,
+          "span_surprisal": 15.8146,
+          "is_merged_token": true,
+          "token_char_span": [
+            2,
+            4
+          ]
+        },
+        {
+          "idx": 3,
+          "char": "認",
+          "gold_char": "認",
+          "is_wrong": false,
+          "surprisal": 7.9073,
+          "span_surprisal": 15.8146,
+          "is_merged_token": true,
+          "token_char_span": [
+            2,
+            4
+          ]
+        },
+        {
+          "idx": 4,
+          "char": "一",
+          "gold_char": "一",
+          "is_wrong": false,
+          "surprisal": 3.2632,
+          "span_surprisal": 6.5265,
+          "is_merged_token": true,
+          "token_char_span": [
+            4,
+            6
+          ]
+        },
+        {
+          "idx": 5,
+          "char": "次",
+          "gold_char": "次",
+          "is_wrong": false,
+          "surprisal": 3.2632,
+          "span_surprisal": 6.5265,
+          "is_merged_token": true,
+          "token_char_span": [
+            4,
+            6
+          ]
+        },
+        {
+          "idx": 6,
+          "char": "你",
+          "gold_char": "你",
+          "is_wrong": false,
+          "surprisal": 5.2944,
+          "span_surprisal": 10.5889,
+          "is_merged_token": true,
+          "token_char_span": [
+            6,
+            8
+          ]
+        },
+        {
+          "idx": 7,
+          "char": "在",
+          "gold_char": "在",
+          "is_wrong": false,
+          "surprisal": 5.2944,
+          "span_surprisal": 10.5889,
+          "is_merged_token": true,
+          "token_char_span": [
+            6,
+            8
+          ]
+        },
+        {
+          "idx": 8,
+          "char": "部",
+          "gold_char": "不",
+          "is_wrong": true,
+          "surprisal": 10.8407,
+          "span_surprisal": 10.8407,
+          "is_merged_token": false,
+          "token_char_span": [
+            8,
+            9
+          ]
+        },
+        {
+          "idx": 9,
+          "char": "在",
+          "gold_char": "在",
+          "is_wrong": false,
+          "surprisal": 6.8087,
+          "span_surprisal": 6.8087,
+          "is_merged_token": false,
+          "token_char_span": [
+            9,
+            10
+          ]
+        },
+        {
+          "idx": 10,
+          "char": "辦",
+          "gold_char": "辦",
+          "is_wrong": false,
+          "surprisal": 7.1873,
+          "span_surprisal": 7.1873,
+          "is_merged_token": false,
+          "token_char_span": [
+            10,
+            11
+          ]
+        },
+        {
+          "idx": 11,
+          "char": "公",
+          "gold_char": "公",
+          "is_wrong": false,
+          "surprisal": 0.5797,
+          "span_surprisal": 0.5797,
+          "is_merged_token": false,
+          "token_char_span": [
+            11,
+            12
+          ]
+        },
+        {
+          "idx": 12,
+          "char": "室",
+          "gold_char": "室",
+          "is_wrong": false,
+          "surprisal": 0.1083,
+          "span_surprisal": 0.1083,
+          "is_merged_token": false,
+          "token_char_span": [
+            12,
+            13
+          ]
+        }
+      ]
+    },
+    {
+      "id": "h06",
+      "category": "homophone",
+      "gold": "他的簡報做得非常清楚",
+      "pred": "他的簡報作得非常清楚",
+      "gold_logprob": -48.7524,
+      "pred_logprob": -51.2879,
+      "gold_wins": true,
+      "pred_elapsed_ms": 70.79,
+      "chars": [
+        {
+          "idx": 0,
+          "char": "他",
+          "gold_char": "他",
+          "is_wrong": false,
+          "surprisal": 7.95,
+          "span_surprisal": 15.9,
+          "is_merged_token": true,
+          "token_char_span": [
+            0,
+            2
+          ]
+        },
+        {
+          "idx": 1,
+          "char": "的",
+          "gold_char": "的",
+          "is_wrong": false,
+          "surprisal": 7.95,
+          "span_surprisal": 15.9,
+          "is_merged_token": true,
+          "token_char_span": [
+            0,
+            2
+          ]
+        },
+        {
+          "idx": 2,
+          "char": "簡",
+          "gold_char": "簡",
+          "is_wrong": false,
+          "surprisal": 14.5864,
+          "span_surprisal": 14.5864,
+          "is_merged_token": false,
+          "token_char_span": [
+            2,
+            3
+          ]
+        },
+        {
+          "idx": 3,
+          "char": "報",
+          "gold_char": "報",
+          "is_wrong": false,
+          "surprisal": 3.6492,
+          "span_surprisal": 3.6492,
+          "is_merged_token": false,
+          "token_char_span": [
+            3,
+            4
+          ]
+        },
+        {
+          "idx": 4,
+          "char": "作",
+          "gold_char": "做",
+          "is_wrong": true,
+          "surprisal": 7.8805,
+          "span_surprisal": 7.8805,
+          "is_merged_token": false,
+          "token_char_span": [
+            4,
+            5
+          ]
+        },
+        {
+          "idx": 5,
+          "char": "得",
+          "gold_char": "得",
+          "is_wrong": false,
+          "surprisal": 3.545,
+          "span_surprisal": 3.545,
+          "is_merged_token": false,
+          "token_char_span": [
+            5,
+            6
+          ]
+        },
+        {
+          "idx": 6,
+          "char": "非",
+          "gold_char": "非",
+          "is_wrong": false,
+          "surprisal": 0.8496,
+          "span_surprisal": 1.6993,
+          "is_merged_token": true,
+          "token_char_span": [
+            6,
+            8
+          ]
+        },
+        {
+          "idx": 7,
+          "char": "常",
+          "gold_char": "常",
+          "is_wrong": false,
+          "surprisal": 0.8496,
+          "span_surprisal": 1.6993,
+          "is_merged_token": true,
+          "token_char_span": [
+            6,
+            8
+          ]
+        },
+        {
+          "idx": 8,
+          "char": "清",
+          "gold_char": "清",
+          "is_wrong": false,
+          "surprisal": 2.0138,
+          "span_surprisal": 4.0276,
+          "is_merged_token": true,
+          "token_char_span": [
+            8,
+            10
+          ]
+        },
+        {
+          "idx": 9,
+          "char": "楚",
+          "gold_char": "楚",
+          "is_wrong": false,
+          "surprisal": 2.0138,
+          "span_surprisal": 4.0276,
+          "is_merged_token": true,
+          "token_char_span": [
+            8,
+            10
+          ]
+        }
+      ]
+    },
+    {
+      "id": "h10",
+      "category": "homophone",
+      "gold": "請把錯誤訊息截圖傳給我",
+      "pred": "請把錯誤訊息節圖傳給我",
+      "gold_logprob": -57.956,
+      "pred_logprob": -68.8174,
+      "gold_wins": true,
+      "pred_elapsed_ms": 90.29,
+      "chars": [
+        {
+          "idx": 0,
+          "char": "請",
+          "gold_char": "請",
+          "is_wrong": false,
+          "surprisal": 19.3549,
+          "span_surprisal": 19.3549,
+          "is_merged_token": false,
+          "token_char_span": [
+            0,
+            1
+          ]
+        },
+        {
+          "idx": 1,
+          "char": "把",
+          "gold_char": "把",
+          "is_wrong": false,
+          "surprisal": 6.2029,
+          "span_surprisal": 6.2029,
+          "is_merged_token": false,
+          "token_char_span": [
+            1,
+            2
+          ]
+        },
+        {
+          "idx": 2,
+          "char": "錯",
+          "gold_char": "錯",
+          "is_wrong": false,
+          "surprisal": 3.0144,
+          "span_surprisal": 6.0289,
+          "is_merged_token": true,
+          "token_char_span": [
+            2,
+            4
+          ]
+        },
+        {
+          "idx": 3,
+          "char": "誤",
+          "gold_char": "誤",
+          "is_wrong": false,
+          "surprisal": 3.0144,
+          "span_surprisal": 6.0289,
+          "is_merged_token": true,
+          "token_char_span": [
+            2,
+            4
+          ]
+        },
+        {
+          "idx": 4,
+          "char": "訊",
+          "gold_char": "訊",
+          "is_wrong": false,
+          "surprisal": 6.9873,
+          "span_surprisal": 6.9873,
+          "is_merged_token": false,
+          "token_char_span": [
+            4,
+            5
+          ]
+        },
+        {
+          "idx": 5,
+          "char": "息",
+          "gold_char": "息",
+          "is_wrong": false,
+          "surprisal": 0.0109,
+          "span_surprisal": 0.0109,
+          "is_merged_token": false,
+          "token_char_span": [
+            5,
+            6
+          ]
+        },
+        {
+          "idx": 6,
+          "char": "節",
+          "gold_char": "截",
+          "is_wrong": true,
+          "surprisal": 10.1852,
+          "span_surprisal": 10.1852,
+          "is_merged_token": false,
+          "token_char_span": [
+            6,
+            7
+          ]
+        },
+        {
+          "idx": 7,
+          "char": "圖",
+          "gold_char": "圖",
+          "is_wrong": false,
+          "surprisal": 9.0926,
+          "span_surprisal": 9.0926,
+          "is_merged_token": false,
+          "token_char_span": [
+            7,
+            8
+          ]
+        },
+        {
+          "idx": 8,
+          "char": "傳",
+          "gold_char": "傳",
+          "is_wrong": false,
+          "surprisal": 6.8726,
+          "span_surprisal": 6.8726,
+          "is_merged_token": false,
+          "token_char_span": [
+            8,
+            9
+          ]
+        },
+        {
+          "idx": 9,
+          "char": "給",
+          "gold_char": "給",
+          "is_wrong": false,
+          "surprisal": 2.3242,
+          "span_surprisal": 2.3242,
+          "is_merged_token": false,
+          "token_char_span": [
+            9,
+            10
+          ]
+        },
+        {
+          "idx": 10,
+          "char": "我",
+          "gold_char": "我",
+          "is_wrong": false,
+          "surprisal": 1.758,
+          "span_surprisal": 1.758,
+          "is_merged_token": false,
+          "token_char_span": [
+            10,
+            11
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r01",
+      "category": "rare_or_mixed",
+      "gold": "先跑git status確認目前的分支狀態",
+      "pred": "先跑git status確認目前的分之狀態",
+      "gold_logprob": -74.6641,
+      "pred_logprob": -85.5735,
+      "gold_wins": true,
+      "pred_elapsed_ms": 96.7,
+      "chars": [
+        {
+          "idx": 0,
+          "char": "先",
+          "gold_char": "先",
+          "is_wrong": false,
+          "surprisal": 14.2031,
+          "span_surprisal": 14.2031,
+          "is_merged_token": false,
+          "token_char_span": [
+            0,
+            1
+          ]
+        },
+        {
+          "idx": 1,
+          "char": "跑",
+          "gold_char": "跑",
+          "is_wrong": false,
+          "surprisal": 8.1747,
+          "span_surprisal": 8.1747,
+          "is_merged_token": false,
+          "token_char_span": [
+            1,
+            2
+          ]
+        },
+        {
+          "idx": 2,
+          "char": "g",
+          "gold_char": "g",
+          "is_wrong": false,
+          "surprisal": 4.6902,
+          "span_surprisal": 14.0707,
+          "is_merged_token": true,
+          "token_char_span": [
+            2,
+            5
+          ]
+        },
+        {
+          "idx": 3,
+          "char": "i",
+          "gold_char": "i",
+          "is_wrong": false,
+          "surprisal": 4.6902,
+          "span_surprisal": 14.0707,
+          "is_merged_token": true,
+          "token_char_span": [
+            2,
+            5
+          ]
+        },
+        {
+          "idx": 4,
+          "char": "t",
+          "gold_char": "t",
+          "is_wrong": false,
+          "surprisal": 4.6902,
+          "span_surprisal": 14.0707,
+          "is_merged_token": true,
+          "token_char_span": [
+            2,
+            5
+          ]
+        },
+        {
+          "idx": 5,
+          "char": " ",
+          "gold_char": " ",
+          "is_wrong": false,
+          "surprisal": 1.0897,
+          "span_surprisal": 7.6277,
+          "is_merged_token": true,
+          "token_char_span": [
+            5,
+            12
+          ]
+        },
+        {
+          "idx": 6,
+          "char": "s",
+          "gold_char": "s",
+          "is_wrong": false,
+          "surprisal": 1.0897,
+          "span_surprisal": 7.6277,
+          "is_merged_token": true,
+          "token_char_span": [
+            5,
+            12
+          ]
+        },
+        {
+          "idx": 7,
+          "char": "t",
+          "gold_char": "t",
+          "is_wrong": false,
+          "surprisal": 1.0897,
+          "span_surprisal": 7.6277,
+          "is_merged_token": true,
+          "token_char_span": [
+            5,
+            12
+          ]
+        },
+        {
+          "idx": 8,
+          "char": "a",
+          "gold_char": "a",
+          "is_wrong": false,
+          "surprisal": 1.0897,
+          "span_surprisal": 7.6277,
+          "is_merged_token": true,
+          "token_char_span": [
+            5,
+            12
+          ]
+        },
+        {
+          "idx": 9,
+          "char": "t",
+          "gold_char": "t",
+          "is_wrong": false,
+          "surprisal": 1.0897,
+          "span_surprisal": 7.6277,
+          "is_merged_token": true,
+          "token_char_span": [
+            5,
+            12
+          ]
+        },
+        {
+          "idx": 10,
+          "char": "u",
+          "gold_char": "u",
+          "is_wrong": false,
+          "surprisal": 1.0897,
+          "span_surprisal": 7.6277,
+          "is_merged_token": true,
+          "token_char_span": [
+            5,
+            12
+          ]
+        },
+        {
+          "idx": 11,
+          "char": "s",
+          "gold_char": "s",
+          "is_wrong": false,
+          "surprisal": 1.0897,
+          "span_surprisal": 7.6277,
+          "is_merged_token": true,
+          "token_char_span": [
+            5,
+            12
+          ]
+        },
+        {
+          "idx": 12,
+          "char": "確",
+          "gold_char": "確",
+          "is_wrong": false,
+          "surprisal": 6.1506,
+          "span_surprisal": 12.3012,
+          "is_merged_token": true,
+          "token_char_span": [
+            12,
+            14
+          ]
+        },
+        {
+          "idx": 13,
+          "char": "認",
+          "gold_char": "認",
+          "is_wrong": false,
+          "surprisal": 6.1506,
+          "span_surprisal": 12.3012,
+          "is_merged_token": true,
+          "token_char_span": [
+            12,
+            14
+          ]
+        },
+        {
+          "idx": 14,
+          "char": "目",
+          "gold_char": "目",
+          "is_wrong": false,
+          "surprisal": 2.6727,
+          "span_surprisal": 5.3455,
+          "is_merged_token": true,
+          "token_char_span": [
+            14,
+            16
+          ]
+        },
+        {
+          "idx": 15,
+          "char": "前",
+          "gold_char": "前",
+          "is_wrong": false,
+          "surprisal": 2.6727,
+          "span_surprisal": 5.3455,
+          "is_merged_token": true,
+          "token_char_span": [
+            14,
+            16
+          ]
+        },
+        {
+          "idx": 16,
+          "char": "的",
+          "gold_char": "的",
+          "is_wrong": false,
+          "surprisal": 2.2791,
+          "span_surprisal": 2.2791,
+          "is_merged_token": false,
+          "token_char_span": [
+            16,
+            17
+          ]
+        },
+        {
+          "idx": 17,
+          "char": "分",
+          "gold_char": "分",
+          "is_wrong": false,
+          "surprisal": 6.9376,
+          "span_surprisal": 6.9376,
+          "is_merged_token": false,
+          "token_char_span": [
+            17,
+            18
+          ]
+        },
+        {
+          "idx": 18,
+          "char": "之",
+          "gold_char": "支",
+          "is_wrong": true,
+          "surprisal": 10.0983,
+          "span_surprisal": 10.0983,
+          "is_merged_token": false,
+          "token_char_span": [
+            18,
+            19
+          ]
+        },
+        {
+          "idx": 19,
+          "char": "狀",
+          "gold_char": "狀",
+          "is_wrong": false,
+          "surprisal": 2.2678,
+          "span_surprisal": 4.5356,
+          "is_merged_token": true,
+          "token_char_span": [
+            19,
+            21
+          ]
+        },
+        {
+          "idx": 20,
+          "char": "態",
+          "gold_char": "態",
+          "is_wrong": false,
+          "surprisal": 2.2678,
+          "span_surprisal": 4.5356,
+          "is_merged_token": true,
+          "token_char_span": [
+            19,
+            21
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r03",
+      "category": "rare_or_mixed",
+      "gold": "這段文字編碼格式必須是UTF-8才不會亂碼",
+      "pred": "這段文字編碼格式必須是UTF-8才部會亂碼",
+      "gold_logprob": -64.109,
+      "pred_logprob": -80.9923,
+      "gold_wins": true,
+      "pred_elapsed_ms": 143.58,
+      "chars": [
+        {
+          "idx": 0,
+          "char": "這",
+          "gold_char": "這",
+          "is_wrong": false,
+          "surprisal": 13.9893,
+          "span_surprisal": 13.9893,
+          "is_merged_token": false,
+          "token_char_span": [
+            0,
+            1
+          ]
+        },
+        {
+          "idx": 1,
+          "char": "段",
+          "gold_char": "段",
+          "is_wrong": false,
+          "surprisal": 3.9618,
+          "span_surprisal": 3.9618,
+          "is_merged_token": false,
+          "token_char_span": [
+            1,
+            2
+          ]
+        },
+        {
+          "idx": 2,
+          "char": "文",
+          "gold_char": "文",
+          "is_wrong": false,
+          "surprisal": 0.3754,
+          "span_surprisal": 0.7508,
+          "is_merged_token": true,
+          "token_char_span": [
+            2,
+            4
+          ]
+        },
+        {
+          "idx": 3,
+          "char": "字",
+          "gold_char": "字",
+          "is_wrong": false,
+          "surprisal": 0.3754,
+          "span_surprisal": 0.7508,
+          "is_merged_token": true,
+          "token_char_span": [
+            2,
+            4
+          ]
+        },
+        {
+          "idx": 4,
+          "char": "編",
+          "gold_char": "編",
+          "is_wrong": false,
+          "surprisal": 8.4219,
+          "span_surprisal": 8.4219,
+          "is_merged_token": false,
+          "token_char_span": [
+            4,
+            5
+          ]
+        },
+        {
+          "idx": 5,
+          "char": "碼",
+          "gold_char": "碼",
+          "is_wrong": false,
+          "surprisal": 2.5117,
+          "span_surprisal": 2.5117,
+          "is_merged_token": false,
+          "token_char_span": [
+            5,
+            6
+          ]
+        },
+        {
+          "idx": 6,
+          "char": "格",
+          "gold_char": "格",
+          "is_wrong": false,
+          "surprisal": 2.5213,
+          "span_surprisal": 5.0425,
+          "is_merged_token": true,
+          "token_char_span": [
+            6,
+            8
+          ]
+        },
+        {
+          "idx": 7,
+          "char": "式",
+          "gold_char": "式",
+          "is_wrong": false,
+          "surprisal": 2.5213,
+          "span_surprisal": 5.0425,
+          "is_merged_token": true,
+          "token_char_span": [
+            6,
+            8
+          ]
+        },
+        {
+          "idx": 8,
+          "char": "必",
+          "gold_char": "必",
+          "is_wrong": false,
+          "surprisal": 3.1561,
+          "span_surprisal": 6.3123,
+          "is_merged_token": true,
+          "token_char_span": [
+            8,
+            10
+          ]
+        },
+        {
+          "idx": 9,
+          "char": "須",
+          "gold_char": "須",
+          "is_wrong": false,
+          "surprisal": 3.1561,
+          "span_surprisal": 6.3123,
+          "is_merged_token": true,
+          "token_char_span": [
+            8,
+            10
+          ]
+        },
+        {
+          "idx": 10,
+          "char": "是",
+          "gold_char": "是",
+          "is_wrong": false,
+          "surprisal": 1.2319,
+          "span_surprisal": 1.2319,
+          "is_merged_token": false,
+          "token_char_span": [
+            10,
+            11
+          ]
+        },
+        {
+          "idx": 11,
+          "char": "U",
+          "gold_char": "U",
+          "is_wrong": false,
+          "surprisal": 1.6228,
+          "span_surprisal": 4.8684,
+          "is_merged_token": true,
+          "token_char_span": [
+            11,
+            14
+          ]
+        },
+        {
+          "idx": 12,
+          "char": "T",
+          "gold_char": "T",
+          "is_wrong": false,
+          "surprisal": 1.6228,
+          "span_surprisal": 4.8684,
+          "is_merged_token": true,
+          "token_char_span": [
+            11,
+            14
+          ]
+        },
+        {
+          "idx": 13,
+          "char": "F",
+          "gold_char": "F",
+          "is_wrong": false,
+          "surprisal": 1.6228,
+          "span_surprisal": 4.8684,
+          "is_merged_token": true,
+          "token_char_span": [
+            11,
+            14
+          ]
+        },
+        {
+          "idx": 14,
+          "char": "-",
+          "gold_char": "-",
+          "is_wrong": false,
+          "surprisal": 0.0164,
+          "span_surprisal": 0.0164,
+          "is_merged_token": false,
+          "token_char_span": [
+            14,
+            15
+          ]
+        },
+        {
+          "idx": 15,
+          "char": "8",
+          "gold_char": "8",
+          "is_wrong": false,
+          "surprisal": 0.0006,
+          "span_surprisal": 0.0006,
+          "is_merged_token": false,
+          "token_char_span": [
+            15,
+            16
+          ]
+        },
+        {
+          "idx": 16,
+          "char": "才",
+          "gold_char": "才",
+          "is_wrong": false,
+          "surprisal": 8.8512,
+          "span_surprisal": 8.8512,
+          "is_merged_token": false,
+          "token_char_span": [
+            16,
+            17
+          ]
+        },
+        {
+          "idx": 17,
+          "char": "部",
+          "gold_char": "不",
+          "is_wrong": true,
+          "surprisal": 11.2273,
+          "span_surprisal": 11.2273,
+          "is_merged_token": false,
+          "token_char_span": [
+            17,
+            18
+          ]
+        },
+        {
+          "idx": 18,
+          "char": "會",
+          "gold_char": "會",
+          "is_wrong": false,
+          "surprisal": 3.8369,
+          "span_surprisal": 3.8369,
+          "is_merged_token": false,
+          "token_char_span": [
+            18,
+            19
+          ]
+        },
+        {
+          "idx": 19,
+          "char": "亂",
+          "gold_char": "亂",
+          "is_wrong": false,
+          "surprisal": 9.8858,
+          "span_surprisal": 9.8858,
+          "is_merged_token": false,
+          "token_char_span": [
+            19,
+            20
+          ]
+        },
+        {
+          "idx": 20,
+          "char": "碼",
+          "gold_char": "碼",
+          "is_wrong": false,
+          "surprisal": 0.0836,
+          "span_surprisal": 0.0836,
+          "is_merged_token": false,
+          "token_char_span": [
+            20,
+            21
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r04",
+      "category": "rare_or_mixed",
+      "gold": "陳冠宇明天要去新竹科學園區面試",
+      "pred": "陳關羽明天要去新竹科學園區面試",
+      "gold_logprob": -73.27,
+      "pred_logprob": -80.4437,
+      "gold_wins": true,
+      "pred_elapsed_ms": 108.85,
+      "chars": [
+        {
+          "idx": 0,
+          "char": "陳",
+          "gold_char": "陳",
+          "is_wrong": false,
+          "surprisal": 16.2445,
+          "span_surprisal": 16.2445,
+          "is_merged_token": false,
+          "token_char_span": [
+            0,
+            1
+          ]
+        },
+        {
+          "idx": 1,
+          "char": "關",
+          "gold_char": "冠",
+          "is_wrong": true,
+          "surprisal": 8.4426,
+          "span_surprisal": 8.4426,
+          "is_merged_token": false,
+          "token_char_span": [
+            1,
+            2
+          ]
+        },
+        {
+          "idx": 2,
+          "char": "羽",
+          "gold_char": "宇",
+          "is_wrong": true,
+          "surprisal": 6.316,
+          "span_surprisal": 6.316,
+          "is_merged_token": false,
+          "token_char_span": [
+            2,
+            3
+          ]
+        },
+        {
+          "idx": 3,
+          "char": "明",
+          "gold_char": "明",
+          "is_wrong": false,
+          "surprisal": 5.8545,
+          "span_surprisal": 11.709,
+          "is_merged_token": true,
+          "token_char_span": [
+            3,
+            5
+          ]
+        },
+        {
+          "idx": 4,
+          "char": "天",
+          "gold_char": "天",
+          "is_wrong": false,
+          "surprisal": 5.8545,
+          "span_surprisal": 11.709,
+          "is_merged_token": true,
+          "token_char_span": [
+            3,
+            5
+          ]
+        },
+        {
+          "idx": 5,
+          "char": "要",
+          "gold_char": "要",
+          "is_wrong": false,
+          "surprisal": 2.7249,
+          "span_surprisal": 5.4497,
+          "is_merged_token": true,
+          "token_char_span": [
+            5,
+            7
+          ]
+        },
+        {
+          "idx": 6,
+          "char": "去",
+          "gold_char": "去",
+          "is_wrong": false,
+          "surprisal": 2.7249,
+          "span_surprisal": 5.4497,
+          "is_merged_token": true,
+          "token_char_span": [
+            5,
+            7
+          ]
+        },
+        {
+          "idx": 7,
+          "char": "新",
+          "gold_char": "新",
+          "is_wrong": false,
+          "surprisal": 7.139,
+          "span_surprisal": 7.139,
+          "is_merged_token": false,
+          "token_char_span": [
+            7,
+            8
+          ]
+        },
+        {
+          "idx": 8,
+          "char": "竹",
+          "gold_char": "竹",
+          "is_wrong": false,
+          "surprisal": 4.14,
+          "span_surprisal": 4.14,
+          "is_merged_token": false,
+          "token_char_span": [
+            8,
+            9
+          ]
+        },
+        {
+          "idx": 9,
+          "char": "科",
+          "gold_char": "科",
+          "is_wrong": false,
+          "surprisal": 4.7119,
+          "span_surprisal": 9.4239,
+          "is_merged_token": true,
+          "token_char_span": [
+            9,
+            11
+          ]
+        },
+        {
+          "idx": 10,
+          "char": "學",
+          "gold_char": "學",
+          "is_wrong": false,
+          "surprisal": 4.7119,
+          "span_surprisal": 9.4239,
+          "is_merged_token": true,
+          "token_char_span": [
+            9,
+            11
+          ]
+        },
+        {
+          "idx": 11,
+          "char": "園",
+          "gold_char": "園",
+          "is_wrong": false,
+          "surprisal": 3.0211,
+          "span_surprisal": 3.0211,
+          "is_merged_token": false,
+          "token_char_span": [
+            11,
+            12
+          ]
+        },
+        {
+          "idx": 12,
+          "char": "區",
+          "gold_char": "區",
+          "is_wrong": false,
+          "surprisal": 0.6325,
+          "span_surprisal": 0.6325,
+          "is_merged_token": false,
+          "token_char_span": [
+            12,
+            13
+          ]
+        },
+        {
+          "idx": 13,
+          "char": "面",
+          "gold_char": "面",
+          "is_wrong": false,
+          "surprisal": 7.471,
+          "span_surprisal": 7.471,
+          "is_merged_token": false,
+          "token_char_span": [
+            13,
+            14
+          ]
+        },
+        {
+          "idx": 14,
+          "char": "試",
+          "gold_char": "試",
+          "is_wrong": false,
+          "surprisal": 0.4542,
+          "span_surprisal": 0.4542,
+          "is_merged_token": false,
+          "token_char_span": [
+            14,
+            15
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r06",
+      "category": "rare_or_mixed",
+      "gold": "他把伺服器架在樹莓派上跑了一整年",
+      "pred": "他把伺服器架在恕沒派上跑了一整年",
+      "gold_logprob": -79.3849,
+      "pred_logprob": -107.5724,
+      "gold_wins": true,
+      "pred_elapsed_ms": 116.71,
+      "chars": [
+        {
+          "idx": 0,
+          "char": "他",
+          "gold_char": "他",
+          "is_wrong": false,
+          "surprisal": 11.8646,
+          "span_surprisal": 11.8646,
+          "is_merged_token": false,
+          "token_char_span": [
+            0,
+            1
+          ]
+        },
+        {
+          "idx": 1,
+          "char": "把",
+          "gold_char": "把",
+          "is_wrong": false,
+          "surprisal": 4.4407,
+          "span_surprisal": 4.4407,
+          "is_merged_token": false,
+          "token_char_span": [
+            1,
+            2
+          ]
+        },
+        {
+          "idx": 2,
+          "char": "伺",
+          "gold_char": "伺",
+          "is_wrong": false,
+          "surprisal": 6.449,
+          "span_surprisal": 12.8979,
+          "is_merged_token": true,
+          "token_char_span": [
+            2,
+            4
+          ]
+        },
+        {
+          "idx": 3,
+          "char": "服",
+          "gold_char": "服",
+          "is_wrong": false,
+          "surprisal": 6.449,
+          "span_surprisal": 12.8979,
+          "is_merged_token": true,
+          "token_char_span": [
+            2,
+            4
+          ]
+        },
+        {
+          "idx": 4,
+          "char": "器",
+          "gold_char": "器",
+          "is_wrong": false,
+          "surprisal": 2.2766,
+          "span_surprisal": 2.2766,
+          "is_merged_token": false,
+          "token_char_span": [
+            4,
+            5
+          ]
+        },
+        {
+          "idx": 5,
+          "char": "架",
+          "gold_char": "架",
+          "is_wrong": false,
+          "surprisal": 6.7778,
+          "span_surprisal": 6.7778,
+          "is_merged_token": false,
+          "token_char_span": [
+            5,
+            6
+          ]
+        },
+        {
+          "idx": 6,
+          "char": "在",
+          "gold_char": "在",
+          "is_wrong": false,
+          "surprisal": 0.6181,
+          "span_surprisal": 0.6181,
+          "is_merged_token": false,
+          "token_char_span": [
+            6,
+            7
+          ]
+        },
+        {
+          "idx": 7,
+          "char": "恕",
+          "gold_char": "樹",
+          "is_wrong": true,
+          "surprisal": 17.1828,
+          "span_surprisal": 17.1828,
+          "is_merged_token": false,
+          "token_char_span": [
+            7,
+            8
+          ]
+        },
+        {
+          "idx": 8,
+          "char": "沒",
+          "gold_char": "莓",
+          "is_wrong": true,
+          "surprisal": 16.2615,
+          "span_surprisal": 16.2615,
+          "is_merged_token": false,
+          "token_char_span": [
+            8,
+            9
+          ]
+        },
+        {
+          "idx": 9,
+          "char": "派",
+          "gold_char": "派",
+          "is_wrong": false,
+          "surprisal": 9.3579,
+          "span_surprisal": 9.3579,
+          "is_merged_token": false,
+          "token_char_span": [
+            9,
+            10
+          ]
+        },
+        {
+          "idx": 10,
+          "char": "上",
+          "gold_char": "上",
+          "is_wrong": false,
+          "surprisal": 2.4174,
+          "span_surprisal": 2.4174,
+          "is_merged_token": false,
+          "token_char_span": [
+            10,
+            11
+          ]
+        },
+        {
+          "idx": 11,
+          "char": "跑",
+          "gold_char": "跑",
+          "is_wrong": false,
+          "surprisal": 10.9398,
+          "span_surprisal": 10.9398,
+          "is_merged_token": false,
+          "token_char_span": [
+            11,
+            12
+          ]
+        },
+        {
+          "idx": 12,
+          "char": "了",
+          "gold_char": "了",
+          "is_wrong": false,
+          "surprisal": 1.3397,
+          "span_surprisal": 2.6794,
+          "is_merged_token": true,
+          "token_char_span": [
+            12,
+            14
+          ]
+        },
+        {
+          "idx": 13,
+          "char": "一",
+          "gold_char": "一",
+          "is_wrong": false,
+          "surprisal": 1.3397,
+          "span_surprisal": 2.6794,
+          "is_merged_token": true,
+          "token_char_span": [
+            12,
+            14
+          ]
+        },
+        {
+          "idx": 14,
+          "char": "整",
+          "gold_char": "整",
+          "is_wrong": false,
+          "surprisal": 5.5428,
+          "span_surprisal": 5.5428,
+          "is_merged_token": false,
+          "token_char_span": [
+            14,
+            15
+          ]
+        },
+        {
+          "idx": 15,
+          "char": "年",
+          "gold_char": "年",
+          "is_wrong": false,
+          "surprisal": 4.3152,
+          "span_surprisal": 4.3152,
+          "is_merged_token": false,
+          "token_char_span": [
+            15,
+            16
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r08",
+      "category": "rare_or_mixed",
+      "gold": "下禮拜三要交機器學習的期中報告",
+      "pred": "下禮拜三要教機器學習的其中報告",
+      "gold_logprob": -101.8172,
+      "pred_logprob": -102.401,
+      "gold_wins": true,
+      "pred_elapsed_ms": 107.39,
+      "chars": [
+        {
+          "idx": 0,
+          "char": "下",
+          "gold_char": "下",
+          "is_wrong": false,
+          "surprisal": 14.8534,
+          "span_surprisal": 14.8534,
+          "is_merged_token": false,
+          "token_char_span": [
+            0,
+            1
+          ]
+        },
+        {
+          "idx": 1,
+          "char": "禮",
+          "gold_char": "禮",
+          "is_wrong": false,
+          "surprisal": 15.9767,
+          "span_surprisal": 15.9767,
+          "is_merged_token": false,
+          "token_char_span": [
+            1,
+            2
+          ]
+        },
+        {
+          "idx": 2,
+          "char": "拜",
+          "gold_char": "拜",
+          "is_wrong": false,
+          "surprisal": 4.34,
+          "span_surprisal": 4.34,
+          "is_merged_token": false,
+          "token_char_span": [
+            2,
+            3
+          ]
+        },
+        {
+          "idx": 3,
+          "char": "三",
+          "gold_char": "三",
+          "is_wrong": false,
+          "surprisal": 5.7117,
+          "span_surprisal": 5.7117,
+          "is_merged_token": false,
+          "token_char_span": [
+            3,
+            4
+          ]
+        },
+        {
+          "idx": 4,
+          "char": "要",
+          "gold_char": "要",
+          "is_wrong": false,
+          "surprisal": 10.069,
+          "span_surprisal": 10.069,
+          "is_merged_token": false,
+          "token_char_span": [
+            4,
+            5
+          ]
+        },
+        {
+          "idx": 5,
+          "char": "教",
+          "gold_char": "交",
+          "is_wrong": true,
+          "surprisal": 7.7231,
+          "span_surprisal": 7.7231,
+          "is_merged_token": false,
+          "token_char_span": [
+            5,
+            6
+          ]
+        },
+        {
+          "idx": 6,
+          "char": "機",
+          "gold_char": "機",
+          "is_wrong": false,
+          "surprisal": 11.3506,
+          "span_surprisal": 11.3506,
+          "is_merged_token": false,
+          "token_char_span": [
+            6,
+            7
+          ]
+        },
+        {
+          "idx": 7,
+          "char": "器",
+          "gold_char": "器",
+          "is_wrong": false,
+          "surprisal": 4.2651,
+          "span_surprisal": 4.2651,
+          "is_merged_token": false,
+          "token_char_span": [
+            7,
+            8
+          ]
+        },
+        {
+          "idx": 8,
+          "char": "學",
+          "gold_char": "學",
+          "is_wrong": false,
+          "surprisal": 2.0123,
+          "span_surprisal": 4.0246,
+          "is_merged_token": true,
+          "token_char_span": [
+            8,
+            10
+          ]
+        },
+        {
+          "idx": 9,
+          "char": "習",
+          "gold_char": "習",
+          "is_wrong": false,
+          "surprisal": 2.0123,
+          "span_surprisal": 4.0246,
+          "is_merged_token": true,
+          "token_char_span": [
+            8,
+            10
+          ]
+        },
+        {
+          "idx": 10,
+          "char": "的",
+          "gold_char": "的",
+          "is_wrong": false,
+          "surprisal": 3.9904,
+          "span_surprisal": 3.9904,
+          "is_merged_token": false,
+          "token_char_span": [
+            10,
+            11
+          ]
+        },
+        {
+          "idx": 11,
+          "char": "其",
+          "gold_char": "期",
+          "is_wrong": true,
+          "surprisal": 4.1583,
+          "span_surprisal": 8.3166,
+          "is_merged_token": true,
+          "token_char_span": [
+            11,
+            13
+          ]
+        },
+        {
+          "idx": 12,
+          "char": "中",
+          "gold_char": "中",
+          "is_wrong": false,
+          "surprisal": 4.1583,
+          "span_surprisal": 8.3166,
+          "is_merged_token": true,
+          "token_char_span": [
+            11,
+            13
+          ]
+        },
+        {
+          "idx": 13,
+          "char": "報",
+          "gold_char": "報",
+          "is_wrong": false,
+          "surprisal": 5.8899,
+          "span_surprisal": 11.7799,
+          "is_merged_token": true,
+          "token_char_span": [
+            13,
+            15
+          ]
+        },
+        {
+          "idx": 14,
+          "char": "告",
+          "gold_char": "告",
+          "is_wrong": false,
+          "surprisal": 5.8899,
+          "span_surprisal": 11.7799,
+          "is_merged_token": true,
+          "token_char_span": [
+            13,
+            15
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r10",
+      "category": "rare_or_mixed",
+      "gold": "把候選詞放進模型裡算出對數機率再排序",
+      "pred": "把候選詞放進模型裡算出對數機率在排序",
+      "gold_logprob": -90.2192,
+      "pred_logprob": -97.9423,
+      "gold_wins": true,
+      "pred_elapsed_ms": 134.16,
+      "chars": [
+        {
+          "idx": 0,
+          "char": "把",
+          "gold_char": "把",
+          "is_wrong": false,
+          "surprisal": 12.0908,
+          "span_surprisal": 12.0908,
+          "is_merged_token": false,
+          "token_char_span": [
+            0,
+            1
+          ]
+        },
+        {
+          "idx": 1,
+          "char": "候",
+          "gold_char": "候",
+          "is_wrong": false,
+          "surprisal": 13.2358,
+          "span_surprisal": 13.2358,
+          "is_merged_token": false,
+          "token_char_span": [
+            1,
+            2
+          ]
+        },
+        {
+          "idx": 2,
+          "char": "選",
+          "gold_char": "選",
+          "is_wrong": false,
+          "surprisal": 11.4903,
+          "span_surprisal": 11.4903,
+          "is_merged_token": false,
+          "token_char_span": [
+            2,
+            3
+          ]
+        },
+        {
+          "idx": 3,
+          "char": "詞",
+          "gold_char": "詞",
+          "is_wrong": false,
+          "surprisal": 7.4537,
+          "span_surprisal": 7.4537,
+          "is_merged_token": false,
+          "token_char_span": [
+            3,
+            4
+          ]
+        },
+        {
+          "idx": 4,
+          "char": "放",
+          "gold_char": "放",
+          "is_wrong": false,
+          "surprisal": 4.808,
+          "span_surprisal": 4.808,
+          "is_merged_token": false,
+          "token_char_span": [
+            4,
+            5
+          ]
+        },
+        {
+          "idx": 5,
+          "char": "進",
+          "gold_char": "進",
+          "is_wrong": false,
+          "surprisal": 1.2494,
+          "span_surprisal": 1.2494,
+          "is_merged_token": false,
+          "token_char_span": [
+            5,
+            6
+          ]
+        },
+        {
+          "idx": 6,
+          "char": "模",
+          "gold_char": "模",
+          "is_wrong": false,
+          "surprisal": 3.118,
+          "span_surprisal": 6.2359,
+          "is_merged_token": true,
+          "token_char_span": [
+            6,
+            8
+          ]
+        },
+        {
+          "idx": 7,
+          "char": "型",
+          "gold_char": "型",
+          "is_wrong": false,
+          "surprisal": 3.118,
+          "span_surprisal": 6.2359,
+          "is_merged_token": true,
+          "token_char_span": [
+            6,
+            8
+          ]
+        },
+        {
+          "idx": 8,
+          "char": "裡",
+          "gold_char": "裡",
+          "is_wrong": false,
+          "surprisal": 3.4721,
+          "span_surprisal": 3.4721,
+          "is_merged_token": false,
+          "token_char_span": [
+            8,
+            9
+          ]
+        },
+        {
+          "idx": 9,
+          "char": "算",
+          "gold_char": "算",
+          "is_wrong": false,
+          "surprisal": 6.8435,
+          "span_surprisal": 6.8435,
+          "is_merged_token": false,
+          "token_char_span": [
+            9,
+            10
+          ]
+        },
+        {
+          "idx": 10,
+          "char": "出",
+          "gold_char": "出",
+          "is_wrong": false,
+          "surprisal": 1.3168,
+          "span_surprisal": 1.3168,
+          "is_merged_token": false,
+          "token_char_span": [
+            10,
+            11
+          ]
+        },
+        {
+          "idx": 11,
+          "char": "對",
+          "gold_char": "對",
+          "is_wrong": false,
+          "surprisal": 5.0387,
+          "span_surprisal": 5.0387,
+          "is_merged_token": false,
+          "token_char_span": [
+            11,
+            12
+          ]
+        },
+        {
+          "idx": 12,
+          "char": "數",
+          "gold_char": "數",
+          "is_wrong": false,
+          "surprisal": 4.996,
+          "span_surprisal": 4.996,
+          "is_merged_token": false,
+          "token_char_span": [
+            12,
+            13
+          ]
+        },
+        {
+          "idx": 13,
+          "char": "機",
+          "gold_char": "機",
+          "is_wrong": false,
+          "surprisal": 3.0469,
+          "span_surprisal": 3.0469,
+          "is_merged_token": false,
+          "token_char_span": [
+            13,
+            14
+          ]
+        },
+        {
+          "idx": 14,
+          "char": "率",
+          "gold_char": "率",
+          "is_wrong": false,
+          "surprisal": 0.1083,
+          "span_surprisal": 0.1083,
+          "is_merged_token": false,
+          "token_char_span": [
+            14,
+            15
+          ]
+        },
+        {
+          "idx": 15,
+          "char": "在",
+          "gold_char": "再",
+          "is_wrong": true,
+          "surprisal": 7.7677,
+          "span_surprisal": 7.7677,
+          "is_merged_token": false,
+          "token_char_span": [
+            15,
+            16
+          ]
+        },
+        {
+          "idx": 16,
+          "char": "排",
+          "gold_char": "排",
+          "is_wrong": false,
+          "surprisal": 4.3942,
+          "span_surprisal": 8.7884,
+          "is_merged_token": true,
+          "token_char_span": [
+            16,
+            18
+          ]
+        },
+        {
+          "idx": 17,
+          "char": "序",
+          "gold_char": "序",
+          "is_wrong": false,
+          "surprisal": 4.3942,
+          "span_surprisal": 8.7884,
+          "is_merged_token": true,
+          "token_char_span": [
+            16,
+            18
+          ]
+        }
+      ]
+    }
+  ]
+}

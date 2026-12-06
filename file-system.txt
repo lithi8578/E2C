@@ -1,0 +1,54 @@
+.
+├── README.md
+├── data
+│   ├── custom_sentences.jsonl
+│   ├── eval.jsonl
+│   └── eval_sighan200.jsonl
+├── e2c
+│   ├── __init__.py
+│   ├── __pycache__
+│   │   ├── __init__.cpython-314.pyc
+│   │   ├── chewing_engine.cpython-314.pyc
+│   │   ├── cli.cpython-314.pyc
+│   │   ├── clipboard.cpython-314.pyc
+│   │   ├── keymap.cpython-314.pyc
+│   │   ├── lm_scorer.cpython-314.pyc
+│   │   └── parser.cpython-314.pyc
+│   ├── chewing_engine.py
+│   ├── cli.py
+│   ├── clipboard.py
+│   ├── keymap.py
+│   ├── lm_scorer.py
+│   └── parser.py
+├── e2c.egg-info
+│   ├── PKG-INFO
+│   ├── SOURCES.txt
+│   ├── dependency_links.txt
+│   ├── entry_points.txt
+│   ├── requires.txt
+│   └── top_level.txt
+├── pyproject.toml
+├── results
+│   ├── baseline_custom.json
+│   └── baseline_sighan200.json
+├── scripts
+│   ├── __pycache__
+│   │   ├── build_dataset.cpython-314.pyc
+│   │   ├── eval_baseline.cpython-314.pyc
+│   │   └── inspect_surprisal.cpython-314.pyc
+│   ├── build_dataset.py
+│   ├── eval_baseline.py
+│   └── inspect_surprisal.py
+├── tests
+│   ├── __pycache__
+│   │   ├── test_phase0.cpython-314.pyc
+│   │   └── test_phase2.cpython-314.pyc
+│   ├── test_phase0.py
+│   └── test_phase2.py
+├── ubuntu
+│   └── script
+│       └── script.sh
+├── 分階段實驗計畫.md
+└── 注音亂碼轉中文 Terminal App：設計討論紀錄.md
+
+12 directories, 40 files

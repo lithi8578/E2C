@@ -1,0 +1,1210 @@
+{
+  "summary": {
+    "total_sentences": 30,
+    "exact_sentences": 11,
+    "sentence_accuracy": 0.36666666666666664,
+    "total_zhuyin_chars": 399,
+    "correct_zhuyin_chars": 359,
+    "char_accuracy": 0.899749373433584,
+    "length_mismatch_sentences": 0,
+    "avg_latency_ms": 9.988765199997829,
+    "p95_latency_ms": 14.593525000009322,
+    "error_count": 40,
+    "rank_buckets": {
+      "rank_1_to_3": 28,
+      "rank_4_to_20": 9,
+      "rank_over_20_or_missing": 3
+    },
+    "oracle_char_acc_top3": 0.9699248120300752,
+    "oracle_char_acc_top20": 0.9924812030075187
+  },
+  "by_category": {
+    "normal": {
+      "sents": 10,
+      "exact_sents": 5,
+      "chars": 136,
+      "correct_chars": 124
+    },
+    "homophone": {
+      "sents": 10,
+      "exact_sents": 2,
+      "chars": 115,
+      "correct_chars": 99
+    },
+    "rare_or_mixed": {
+      "sents": 10,
+      "exact_sents": 4,
+      "chars": 148,
+      "correct_chars": 136
+    }
+  },
+  "sentence_errors": [
+    {
+      "id": "c03",
+      "category": "normal",
+      "keys": "ji31j4vu;3y94`Linux`g;4gk42u/45j4up gj bj4z83",
+      "gold": "我不想在Linux上設定注音輸入法",
+      "pred": "我不想再Linux上設定注音輸入法"
+    },
+    {
+      "id": "c07",
+      "category": "normal",
+      "keys": "ji3ap7vu0 m/4`Python`vu,3u ek4ru0320 2k7g6u04m06vu/6",
+      "gold": "我們先用Python寫一個簡單的實驗原型",
+      "pred": "我們先用Python血衣各簡單的實驗圓形"
+    },
+    {
+      "id": "c08",
+      "category": "normal",
+      "keys": "bj6eji3hk4g4ru,6eji31j4hji4`，`5 c.4y94dl3xm4e93t/6`C++`",
+      "gold": "如果測試結果不錯，之後再考慮改成C++",
+      "pred": "如果測試結果部錯，之後在考慮改成C++"
+    },
+    {
+      "id": "c09",
+      "category": "normal",
+      "keys": "5k4w962u04sl32k7ru4u4wu3bj/6xu;41j4w94e.4m/4",
+      "gold": "這台電腦的記憶體容量不太夠用",
+      "pred": "這台電腦的記憶體容量部太夠用"
+    },
+    {
+      "id": "c10",
+      "category": "normal",
+      "keys": "fu/3jp45k4ek4y xul4ru8 xu3au042k72;404dk3u3g0 tj6a87",
+      "gold": "請問這個資料夾裡面的檔案可以刪除嗎",
+      "pred": "請問這個資料家裡面的當按可以刪除嗎"
+    },
+    {
+      "id": "h01",
+      "category": "homophone",
+      "keys": "ji3vu,3xk7u ek4t/6g4",
+      "gold": "我寫了一個程式",
+      "pred": "我寫了一各城市"
+    },
+    {
+      "id": "h02",
+      "category": "homophone",
+      "keys": "ji3vu;3fm45k4ek4t/6g4xm3u.6",
+      "gold": "我想去這個城市旅遊",
+      "pred": "我想去這各城市旅遊"
+    },
+    {
+      "id": "h03",
+      "category": "homophone",
+      "keys": "5k4u;4yji4ep 1p31j4dk3s/6t/6g4",
+      "gold": "這樣做根本不可能成事",
+      "pred": "這樣作根本不可能城市"
+    },
+    {
+      "id": "h04",
+      "category": "homophone",
+      "keys": "5k4ek4bj03wu32k7m4gk456vm ul42ul45/3u vu84",
+      "gold": "這個軟體的預設值需要調整一下",
+      "pred": "這個軟體的預設值需要掉整一下"
+    },
+    {
+      "id": "h05",
+      "category": "homophone",
+      "keys": "ji3y94fm,4bp4u h4su3y941j4y94104ej/ g4",
+      "gold": "我再確認一次你在不在辦公室",
+      "pred": "我在確認一次你在部在辦公室"
+    },
+    {
+      "id": "h06",
+      "category": "homophone",
+      "keys": "w8 2k7ru031l4yji42k6zo t;6fu/ tj3",
+      "gold": "他的簡報做得非常清楚",
+      "pred": "他的簡報作得非常清楚"
+    },
+    {
+      "id": "h07",
+      "category": "homophone",
+      "keys": "5k4ek45;4cl4ao6u.3vu. e932;4042k7fm06vu04",
+      "gold": "這個帳號沒有修改檔案的權限",
+      "pred": "這個帳號沒有修改當按的權限"
+    },
+    {
+      "id": "h10",
+      "category": "homophone",
+      "keys": "fu/3183hji4j4vmp4vu ru,6wj6tj06eo3ji3",
+      "gold": "請把錯誤訊息截圖傳給我",
+      "pred": "請把錯誤遜西節圖傳給我"
+    },
+    {
+      "id": "r01",
+      "category": "rare_or_mixed",
+      "keys": "vu0 ql3`git status`fm,4bp4aj4fu062k7zp 5 5j;4w94",
+      "gold": "先跑git status確認目前的分支狀態",
+      "pred": "先跑git status確認目前的分之狀態"
+    },
+    {
+      "id": "r03",
+      "category": "rare_or_mixed",
+      "keys": "5k42j04jp6y41u0 a83ek6g41u4vm g4`UTF-8`h961j4cjo4xj04a83",
+      "gold": "這段文字編碼格式必須是UTF-8才不會亂碼",
+      "pred": "這段文字編碼格式必須是UTF-8才部會亂碼"
+    },
+    {
+      "id": "r04",
+      "category": "rare_or_mixed",
+      "keys": "tp6ej0 m3au/6wu0 ul4fm4vup 5j6dk vm,6m06fm au04g4",
+      "gold": "陳冠宇明天要去新竹科學園區面試",
+      "pred": "陳關羽明天要去新竹科學園區面試"
+    },
+    {
+      "id": "r06",
+      "category": "rare_or_mixed",
+      "keys": "w8 183h4zj6fu4ru84y94gj4ao6q94g;4ql3xk7u 5/3su06",
+      "gold": "他把伺服器架在樹莓派上跑了一整年",
+      "pred": "他把次福氣架在恕沒派上跑了一整年"
+    },
+    {
+      "id": "r08",
+      "category": "rare_or_mixed",
+      "keys": "vu84xu3194n0 ul4rul ru fu4vm,6vu62k7fu 5j/ 1l4el4",
+      "gold": "下禮拜三要交機器學習的期中報告",
+      "pred": "下禮拜三要教機器學習的七中報告"
+    },
+    {
+      "id": "r10",
+      "category": "rare_or_mixed",
+      "keys": "183c.4vm03h6z;4rup4ai6vu/6xu3nj04tj 2jo4gj4ru xm4y94q96vm4",
+      "gold": "把候選詞放進模型裡算出對數機率再排序",
+      "pred": "把候選詞放進模型裡算出對數機率在排序"
+    }
+  ],
+  "char_errors": [
+    {
+      "sample_id": "c03",
+      "category": "normal",
+      "pos_in_sentence": 3,
+      "pred_char": "再",
+      "gold_char": "在",
+      "zhuyin": "ㄗㄞˋ",
+      "char_rank": 1,
+      "phrase_match": null,
+      "phrase_rank": null,
+      "best_rank": 1,
+      "top5_phrases": [],
+      "top10_chars": [
+        "在",
+        "再",
+        "載",
+        "饡",
+        "扗",
+        "洅",
+        "儎"
+      ]
+    },
+    {
+      "sample_id": "c07",
+      "category": "normal",
+      "pos_in_sentence": 10,
+      "pred_char": "血",
+      "gold_char": "寫",
+      "zhuyin": "ㄒㄧㄝˇ",
+      "char_rank": 1,
+      "phrase_match": null,
+      "phrase_rank": null,
+      "best_rank": 1,
+      "top5_phrases": [
+        "血衣"
+      ],
+      "top10_chars": [
+        "寫",
+        "血",
+        "蟹",
+        "舄",
+        "写",
+        "舃",
+        "藛",
+        "蠏"
+      ]
+    },
+    {
+      "sample_id": "c07",
+      "category": "normal",
+      "pos_in_sentence": 11,
+      "pred_char": "衣",
+      "gold_char": "一",
+      "zhuyin": "ㄧ",
+      "char_rank": 1,
+      "phrase_match": "一個",
+      "phrase_rank": 1,
+      "best_rank": 1,
+      "top5_phrases": [
+        "一個"
+      ],
+      "top10_chars": [
+        "一",
+        "壹",
+        "衣",
+        "依",
+        "醫",
+        "伊",
+        "揖",
+        "噫",
+        "漪",
+        "猗"
+      ]
+    },
+    {
+      "sample_id": "c07",
+      "category": "normal",
+      "pos_in_sentence": 12,
+      "pred_char": "各",
+      "gold_char": "個",
+      "zhuyin": "ㄍㄜˋ",
+      "char_rank": 1,
+      "phrase_match": null,
+      "phrase_rank": null,
+      "best_rank": 1,
+      "top5_phrases": [
+        "各減",
+        "各撿",
+        "各剪"
+      ],
+      "top10_chars": [
+        "個",
+        "各",
+        "鉻",
+        "虼",
+        "箇",
+        "詻",
+        "佫",
+        "硌",
+        "个",
+        "亇"
+      ]
+    },
+    {
+      "sample_id": "c07",
+      "category": "normal",
+      "pos_in_sentence": 18,
+      "pred_char": "圓",
+      "gold_char": "原",
+      "zhuyin": "ㄩㄢˊ",
+      "char_rank": 1,
+      "phrase_match": "原型",
+      "phrase_rank": 3,
+      "best_rank": 1,
+      "top5_phrases": [
+        "圓形",
+        "原形",
+        "原型"
+      ],
+      "top10_chars": [
+        "原",
+        "元",
+        "員",
+        "園",
+        "圓",
+        "緣",
+        "源",
+        "援",
+        "媛",
+        "袁"
+      ]
+    },
+    {
+      "sample_id": "c07",
+      "category": "normal",
+      "pos_in_sentence": 19,
+      "pred_char": "形",
+      "gold_char": "型",
+      "zhuyin": "ㄒㄧㄥˊ",
+      "char_rank": 3,
+      "phrase_match": null,
+      "phrase_rank": null,
+      "best_rank": 3,
+      "top5_phrases": [],
+      "top10_chars": [
+        "行",
+        "形",
+        "型",
+        "刑",
+        "邢",
+        "陘",
+        "硎",
+        "鉶",
+        "餳",
+        "侀"
+      ]
+    },
+    {
+      "sample_id": "c08",
+      "category": "normal",
+      "pos_in_sentence": 6,
+      "pred_char": "部",
+      "gold_char": "不",
+      "zhuyin": "ㄅㄨˋ",
+      "char_rank": 1,
+      "phrase_match": null,
+      "phrase_rank": null,
+      "best_rank": 1,
+      "top5_phrases": [],
+      "top10_chars": [
+        "不",
+        "部",
+        "布",
+        "步",
+        "怖",
+        "佈",
+        "簿",
+        "埠",
+        "鈽",
+        "蔀"
+      ]
+    },
+    {
+      "sample_id": "c08",
+      "category": "normal",
+      "pos_in_sentence": 11,
+      "pred_char": "在",
+      "gold_char": "再",
+      "zhuyin": "ㄗㄞˋ",
+      "char_rank": 2,
+      "phrase_match": null,
+      "phrase_rank": null,
+      "best_rank": 2,
+      "top5_phrases": [],
+      "top10_chars": [
+        "在",
+        "再",
+        "載",
+        "饡",
+        "扗",
+        "洅",
+        "儎"
+      ]
+    },
+    {
+      "sample_id": "c09",
+      "category": "normal",
+      "pos_in_sentence": 10,
+      "pred_char": "部",
+      "gold_char": "不",
+      "zhuyin": "ㄅㄨˋ",
+      "char_rank": 1,
+      "phrase_match": null,
+      "phrase_rank": null,
+      "best_rank": 1,
+      "top5_phrases": [],
+      "top10_chars": [
+        "不",
+        "部",
+        "布",
+        "步",
+        "怖",
+        "佈",
+        "簿",
+        "埠",
+        "鈽",
+        "蔀"
+      ]
+    },
+    {
+      "sample_id": "c10",
+      "category": "normal",
+      "pos_in_sentence": 6,
+      "pred_char": "家",
+      "gold_char": "夾",
+      "zhuyin": "ㄐㄧㄚ",
+      "char_rank": 26,
+      "phrase_match": null,
+      "phrase_rank": null,
+      "best_rank": 26,
+      "top5_phrases": [
+        "家裡",
+        "佳里",
+        "家裏",
+        "嘉禮"
+      ],
+      "top10_chars": [
+        "家",
+        "加",
+        "嘉",
+        "佳",
+        "傢",
+        "迦",
+        "枷",
+        "袈",
+        "痂",
+        "笳"
+      ]
+    },
+    {
+      "sample_id": "c10",
+      "category": "normal",
+      "pos_in_sentence": 10,
+      "pred_char": "當",
+      "gold_char": "檔",
+      "zhuyin": "ㄉㄤˋ",
+      "char_rank": 15,
+      "phrase_match": null,
+      "phrase_rank": null,
+      "best_rank": 15,
+      "top5_phrases": [],
+      "top10_chars": [
+        "當",
+        "蕩",
+        "擋",
+        "盪",
+        "碭",
+        "宕",
+        "菪",
+        "逿",
+        "璗",
+        "愓"
+      ]
+    },
+    {
+      "sample_id": "c10",
+      "category": "normal",
+      "pos_in_sentence": 11,
+      "pred_char": "按",
+      "gold_char": "案",
+      "zhuyin": "ㄢˋ",
+      "char_rank": 2,
+      "phrase_match": null,
+      "phrase_rank": null,
+      "best_rank": 2,
+      "top5_phrases": [],
+      "top10_chars": [
+        "暗",
+        "案",
+        "岸",
+        "按",
+        "黯",
+        "菴",
+        "闇",
+        "犴",
+        "豻",
+        "匼"
+      ]
+    },
+    {
+      "sample_id": "h01",
+      "category": "homophone",
+      "pos_in_sentence": 4,
+      "pred_char": "各",
+      "gold_char": "個",
+      "zhuyin": "ㄍㄜˋ",
+      "char_rank": 1,
+      "phrase_match": null,
+      "phrase_rank": null,
+      "best_rank": 1,
+      "top5_phrases": [
+        "各城市",
+        "各城"
+      ],
+      "top10_chars": [
+        "個",
+        "各",
+        "鉻",
+        "虼",
+        "箇",
+        "詻",
+        "佫",
+        "硌",
+        "个",
+        "亇"
+      ]
+    },
+    {
+      "sample_id": "h01",
+      "category": "homophone",
+      "pos_in_sentence": 5,
+      "pred_char": "城",
+      "gold_char": "程",
+      "zhuyin": "ㄔㄥˊ",
+      "char_rank": 2,
+      "phrase_match": "程式",
+      "phrase_rank": 2,
+      "best_rank": 2,
+      "top5_phrases": [
+        "城市",
+        "程式",
+        "成事",
+        "乘勢"
+      ],
+      "top10_chars": [
+        "成",
+        "程",
+        "承",
+        "盛",
+        "乘",
+        "誠",
+        "呈",
+        "城",
+        "懲",
+        "澄"
+      ]
+    },
+    {
+      "sample_id": "h01",
+      "category": "homophone",
+      "pos_in_sentence": 6,
+      "pred_char": "市",
+      "gold_char": "式",
+      "zhuyin": "ㄕˋ",
+      "char_rank": 12,
+      "phrase_match": null,
+      "phrase_rank": null,
+      "best_rank": 12,
+      "top5_phrases": [],
+      "top10_chars": [
+        "市",
+        "是",
+        "事",
+        "世",
+        "士",
+        "勢",
+        "識",
+        "室",
+        "示",
+        "試"
+      ]
+    },
+    {
+      "sample_id": "h02",
+      "category": "homophone",
+      "pos_in_sentence": 4,
+      "pred_char": "各",
+      "gold_char": "個",
+      "zhuyin": "ㄍㄜˋ",
+      "char_rank": 1,
+      "phrase_match": null,
+      "phrase_rank": null,
+      "best_rank": 1,
+      "top5_phrases": [
+        "各城市",
+        "各城"
+      ],
+      "top10_chars": [
+        "個",
+        "各",
+        "鉻",
+        "虼",
+        "箇",
+        "詻",
+        "佫",
+        "硌",
+        "个",
+        "亇"
+      ]
+    },
+    {
+      "sample_id": "h03",
+      "category": "homophone",
+      "pos_in_sentence": 2,
+      "pred_char": "作",
+      "gold_char": "做",
+      "zhuyin": "ㄗㄨㄛˋ",
+      "char_rank": 1,
+      "phrase_match": null,
+      "phrase_rank": null,
+      "best_rank": 1,
+      "top5_phrases": [],
+      "top10_chars": [
+        "做",
+        "作",
+        "嘬",
+        "坐",
+        "座",
+        "酢",
+        "祚",
+        "鑿",
+        "柞",
+        "怍"
+      ]
+    },
+    {
+      "sample_id": "h03",
+      "category": "homophone",
+      "pos_in_sentence": 8,
+      "pred_char": "城",
+      "gold_char": "成",
+      "zhuyin": "ㄔㄥˊ",
+      "char_rank": 1,
+      "phrase_match": "成事",
+      "phrase_rank": 3,
+      "best_rank": 1,
+      "top5_phrases": [
+        "城市",
+        "程式",
+        "成事",
+        "乘勢"
+      ],
+      "top10_chars": [
+        "成",
+        "程",
+        "承",
+        "盛",
+        "乘",
+        "誠",
+        "呈",
+        "城",
+        "懲",
+        "澄"
+      ]
+    },
+    {
+      "sample_id": "h03",
+      "category": "homophone",
+      "pos_in_sentence": 9,
+      "pred_char": "市",
+      "gold_char": "事",
+      "zhuyin": "ㄕˋ",
+      "char_rank": 3,
+      "phrase_match": null,
+      "phrase_rank": null,
+      "best_rank": 3,
+      "top5_phrases": [],
+      "top10_chars": [
+        "市",
+        "是",
+        "事",
+        "世",
+        "士",
+        "勢",
+        "識",
+        "室",
+        "示",
+        "試"
+      ]
+    },
+    {
+      "sample_id": "h04",
+      "category": "homophone",
+      "pos_in_sentence": 10,
+      "pred_char": "掉",
+      "gold_char": "調",
+      "zhuyin": "ㄉㄧㄠˋ",
+      "char_rank": 1,
+      "phrase_match": null,
+      "phrase_rank": null,
+      "best_rank": 1,
+      "top5_phrases": [],
+      "top10_chars": [
+        "調",
+        "掉",
+        "釣",
+        "吊",
+        "弔",
+        "窵",
+        "蓧",
+        "誂",
+        "伄",
+        "魡"
+      ]
+    },
+    {
+      "sample_id": "h05",
+      "category": "homophone",
+      "pos_in_sentence": 1,
+      "pred_char": "在",
+      "gold_char": "再",
+      "zhuyin": "ㄗㄞˋ",
+      "char_rank": 2,
+      "phrase_match": null,
+      "phrase_rank": null,
+      "best_rank": 2,
+      "top5_phrases": [],
+      "top10_chars": [
+        "在",
+        "再",
+        "載",
+        "饡",
+        "扗",
+        "洅",
+        "儎"
+      ]
+    },
+    {
+      "sample_id": "h05",
+      "category": "homophone",
+      "pos_in_sentence": 8,
+      "pred_char": "部",
+      "gold_char": "不",
+      "zhuyin": "ㄅㄨˋ",
+      "char_rank": 1,
+      "phrase_match": null,
+      "phrase_rank": null,
+      "best_rank": 1,
+      "top5_phrases": [],
+      "top10_chars": [
+        "不",
+        "部",
+        "布",
+        "步",
+        "怖",
+        "佈",
+        "簿",
+        "埠",
+        "鈽",
+        "蔀"
+      ]
+    },
+    {
+      "sample_id": "h06",
+      "category": "homophone",
+      "pos_in_sentence": 4,
+      "pred_char": "作",
+      "gold_char": "做",
+      "zhuyin": "ㄗㄨㄛˋ",
+      "char_rank": 1,
+      "phrase_match": null,
+      "phrase_rank": null,
+      "best_rank": 1,
+      "top5_phrases": [],
+      "top10_chars": [
+        "做",
+        "作",
+        "嘬",
+        "坐",
+        "座",
+        "酢",
+        "祚",
+        "鑿",
+        "柞",
+        "怍"
+      ]
+    },
+    {
+      "sample_id": "h07",
+      "category": "homophone",
+      "pos_in_sentence": 8,
+      "pred_char": "當",
+      "gold_char": "檔",
+      "zhuyin": "ㄉㄤˋ",
+      "char_rank": 15,
+      "phrase_match": null,
+      "phrase_rank": null,
+      "best_rank": 15,
+      "top5_phrases": [],
+      "top10_chars": [
+        "當",
+        "蕩",
+        "擋",
+        "盪",
+        "碭",
+        "宕",
+        "菪",
+        "逿",
+        "璗",
+        "愓"
+      ]
+    },
+    {
+      "sample_id": "h07",
+      "category": "homophone",
+      "pos_in_sentence": 9,
+      "pred_char": "按",
+      "gold_char": "案",
+      "zhuyin": "ㄢˋ",
+      "char_rank": 2,
+      "phrase_match": null,
+      "phrase_rank": null,
+      "best_rank": 2,
+      "top5_phrases": [],
+      "top10_chars": [
+        "暗",
+        "案",
+        "岸",
+        "按",
+        "黯",
+        "菴",
+        "闇",
+        "犴",
+        "豻",
+        "匼"
+      ]
+    },
+    {
+      "sample_id": "h10",
+      "category": "homophone",
+      "pos_in_sentence": 4,
+      "pred_char": "遜",
+      "gold_char": "訊",
+      "zhuyin": "ㄒㄩㄣˋ",
+      "char_rank": 1,
+      "phrase_match": null,
+      "phrase_rank": null,
+      "best_rank": 1,
+      "top5_phrases": [],
+      "top10_chars": [
+        "訊",
+        "訓",
+        "迅",
+        "遜",
+        "殉",
+        "馴",
+        "徇",
+        "巽",
+        "汛",
+        "蕈"
+      ]
+    },
+    {
+      "sample_id": "h10",
+      "category": "homophone",
+      "pos_in_sentence": 5,
+      "pred_char": "西",
+      "gold_char": "息",
+      "zhuyin": "ㄒㄧ",
+      "char_rank": null,
+      "phrase_match": null,
+      "phrase_rank": null,
+      "best_rank": null,
+      "top5_phrases": [],
+      "top10_chars": [
+        "西",
+        "希",
+        "吸",
+        "攜",
+        "嘻",
+        "犧",
+        "稀",
+        "悉",
+        "溪",
+        "析"
+      ]
+    },
+    {
+      "sample_id": "h10",
+      "category": "homophone",
+      "pos_in_sentence": 6,
+      "pred_char": "節",
+      "gold_char": "截",
+      "zhuyin": "ㄐㄧㄝˊ",
+      "char_rank": 7,
+      "phrase_match": null,
+      "phrase_rank": null,
+      "best_rank": 7,
+      "top5_phrases": [],
+      "top10_chars": [
+        "節",
+        "潔",
+        "傑",
+        "捷",
+        "竭",
+        "劫",
+        "截",
+        "結",
+        "杰",
+        "頡"
+      ]
+    },
+    {
+      "sample_id": "r01",
+      "category": "rare_or_mixed",
+      "pos_in_sentence": 18,
+      "pred_char": "之",
+      "gold_char": "支",
+      "zhuyin": "ㄓ",
+      "char_rank": 5,
+      "phrase_match": null,
+      "phrase_rank": null,
+      "best_rank": 5,
+      "top5_phrases": [],
+      "top10_chars": [
+        "之",
+        "知",
+        "隻",
+        "織",
+        "支",
+        "枝",
+        "汁",
+        "只",
+        "吱",
+        "芝"
+      ]
+    },
+    {
+      "sample_id": "r03",
+      "category": "rare_or_mixed",
+      "pos_in_sentence": 17,
+      "pred_char": "部",
+      "gold_char": "不",
+      "zhuyin": "ㄅㄨˋ",
+      "char_rank": 1,
+      "phrase_match": "不會",
+      "phrase_rank": 2,
+      "best_rank": 1,
+      "top5_phrases": [
+        "部會",
+        "不會"
+      ],
+      "top10_chars": [
+        "不",
+        "部",
+        "布",
+        "步",
+        "怖",
+        "佈",
+        "簿",
+        "埠",
+        "鈽",
+        "蔀"
+      ]
+    },
+    {
+      "sample_id": "r04",
+      "category": "rare_or_mixed",
+      "pos_in_sentence": 1,
+      "pred_char": "關",
+      "gold_char": "冠",
+      "zhuyin": "ㄍㄨㄢ",
+      "char_rank": 4,
+      "phrase_match": null,
+      "phrase_rank": null,
+      "best_rank": 4,
+      "top5_phrases": [
+        "關羽"
+      ],
+      "top10_chars": [
+        "官",
+        "關",
+        "觀",
+        "冠",
+        "棺",
+        "矜",
+        "鰥",
+        "綸",
+        "倌",
+        "莞"
+      ]
+    },
+    {
+      "sample_id": "r04",
+      "category": "rare_or_mixed",
+      "pos_in_sentence": 2,
+      "pred_char": "羽",
+      "gold_char": "宇",
+      "zhuyin": "ㄩˇ",
+      "char_rank": 7,
+      "phrase_match": null,
+      "phrase_rank": null,
+      "best_rank": 7,
+      "top5_phrases": [],
+      "top10_chars": [
+        "與",
+        "語",
+        "雨",
+        "予",
+        "羽",
+        "嶼",
+        "宇",
+        "禹",
+        "庾",
+        "齬"
+      ]
+    },
+    {
+      "sample_id": "r06",
+      "category": "rare_or_mixed",
+      "pos_in_sentence": 2,
+      "pred_char": "次",
+      "gold_char": "伺",
+      "zhuyin": "ㄘˋ",
+      "char_rank": 5,
+      "phrase_match": null,
+      "phrase_rank": null,
+      "best_rank": 5,
+      "top5_phrases": [
+        "賜福"
+      ],
+      "top10_chars": [
+        "次",
+        "刺",
+        "賜",
+        "廁",
+        "伺",
+        "佽",
+        "蛓",
+        "莿",
+        "朿",
+        "栨"
+      ]
+    },
+    {
+      "sample_id": "r06",
+      "category": "rare_or_mixed",
+      "pos_in_sentence": 3,
+      "pred_char": "福",
+      "gold_char": "服",
+      "zhuyin": "ㄈㄨˊ",
+      "char_rank": 1,
+      "phrase_match": null,
+      "phrase_rank": null,
+      "best_rank": 1,
+      "top5_phrases": [
+        "福氣",
+        "服氣",
+        "氟氣"
+      ],
+      "top10_chars": [
+        "服",
+        "福",
+        "扶",
+        "浮",
+        "符",
+        "伏",
+        "彿",
+        "縛",
+        "幅",
+        "俘"
+      ]
+    },
+    {
+      "sample_id": "r06",
+      "category": "rare_or_mixed",
+      "pos_in_sentence": 4,
+      "pred_char": "氣",
+      "gold_char": "器",
+      "zhuyin": "ㄑㄧˋ",
+      "char_rank": 3,
+      "phrase_match": null,
+      "phrase_rank": null,
+      "best_rank": 3,
+      "top5_phrases": [],
+      "top10_chars": [
+        "企",
+        "氣",
+        "器",
+        "汽",
+        "棄",
+        "契",
+        "砌",
+        "泣",
+        "迄",
+        "訖"
+      ]
+    },
+    {
+      "sample_id": "r06",
+      "category": "rare_or_mixed",
+      "pos_in_sentence": 7,
+      "pred_char": "恕",
+      "gold_char": "樹",
+      "zhuyin": "ㄕㄨˋ",
+      "char_rank": 3,
+      "phrase_match": null,
+      "phrase_rank": null,
+      "best_rank": 3,
+      "top5_phrases": [],
+      "top10_chars": [
+        "術",
+        "數",
+        "樹",
+        "束",
+        "述",
+        "署",
+        "豎",
+        "疏",
+        "恕",
+        "庶"
+      ]
+    },
+    {
+      "sample_id": "r06",
+      "category": "rare_or_mixed",
+      "pos_in_sentence": 8,
+      "pred_char": "沒",
+      "gold_char": "莓",
+      "zhuyin": "ㄇㄟˊ",
+      "char_rank": 7,
+      "phrase_match": null,
+      "phrase_rank": null,
+      "best_rank": 7,
+      "top5_phrases": [
+        "沒派"
+      ],
+      "top10_chars": [
+        "沒",
+        "煤",
+        "眉",
+        "枚",
+        "梅",
+        "媒",
+        "莓",
+        "霉",
+        "玫",
+        "黴"
+      ]
+    },
+    {
+      "sample_id": "r08",
+      "category": "rare_or_mixed",
+      "pos_in_sentence": 5,
+      "pred_char": "教",
+      "gold_char": "交",
+      "zhuyin": "ㄐㄧㄠ",
+      "char_rank": 2,
+      "phrase_match": null,
+      "phrase_rank": null,
+      "best_rank": 2,
+      "top5_phrases": [],
+      "top10_chars": [
+        "教",
+        "交",
+        "膠",
+        "驕",
+        "焦",
+        "嬌",
+        "郊",
+        "跤",
+        "澆",
+        "蛟"
+      ]
+    },
+    {
+      "sample_id": "r08",
+      "category": "rare_or_mixed",
+      "pos_in_sentence": 11,
+      "pred_char": "七",
+      "gold_char": "期",
+      "zhuyin": "ㄑㄧ",
+      "char_rank": null,
+      "phrase_match": null,
+      "phrase_rank": null,
+      "best_rank": null,
+      "top5_phrases": [],
+      "top10_chars": [
+        "七",
+        "妻",
+        "欺",
+        "戚",
+        "漆",
+        "棲",
+        "悽",
+        "淒",
+        "柒",
+        "萋"
+      ]
+    },
+    {
+      "sample_id": "r10",
+      "category": "rare_or_mixed",
+      "pos_in_sentence": 15,
+      "pred_char": "在",
+      "gold_char": "再",
+      "zhuyin": "ㄗㄞˋ",
+      "char_rank": 2,
+      "phrase_match": null,
+      "phrase_rank": null,
+      "best_rank": 2,
+      "top5_phrases": [],
+      "top10_chars": [
+        "在",
+        "再",
+        "載",
+        "饡",
+        "扗",
+        "洅",
+        "儎"
+      ]
+    }
+  ]
+}
