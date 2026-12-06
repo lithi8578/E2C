@@ -1,0 +1,18 @@
+# Python & virtual environments
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Large model weights & experiment outputs
+models/*.gguf
+models/*.bin
+results/*.json
+
+# Private user datasets (Part B personal conversations)
+data/dev.jsonl
+data/test.jsonl
+data/eval*.jsonl
+data/private*
+data/claude*

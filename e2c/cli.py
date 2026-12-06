@@ -5,7 +5,7 @@ from __future__ import annotations
 import argparse
 import sys
 
-from .beam_decoder import EXP_3B_PHRASE_SPREAD, BeamConfig, rerank_decode_result
+from .beam_decoder import EXP_3D_LOGIT_PROBE_TOP3, BeamConfig, rerank_decode_result
 from .chewing_engine import ChewingEngine, ChunkResult
 from .clipboard import copy_osc52
 from .keymap import keys_to_zhuyin
@@ -104,14 +104,20 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--prefix",
         type=str,
-        default="\n",
-        help="語言模型前綴提示字串（預設換行）",
+        default="台灣繁體中文：\n",
+        help="語言模型前綴提示字串（預設：'台灣繁體中文：\\n'）",
     )
     parser.add_argument(
         "--threads",
         type=int,
         default=None,
         help="llama.cpp CPU 執行緒數",
+    )
+    parser.add_argument(
+        "--gpu-layers",
+        type=int,
+        default=0,
+        help="載入到 GPU 的層數（0=純CPU，-1=全上GPU）",
     )
     parser.add_argument(
         "--zhuyin-only",
@@ -127,20 +133,31 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     scorer = (
-        LlamaCppScorer(args.model, n_threads=args.threads, prefix=args.prefix)
+        LlamaCppScorer(
+            args.model,
+            n_threads=args.threads,
+            n_gpu_layers=args.gpu_layers,
+            prefix=args.prefix,
+        )
         if args.model and not args.zhuyin_only
         else None
     )
     beam_cfg = BeamConfig(
-        name=EXP_3B_PHRASE_SPREAD.name,
-        t_low=EXP_3B_PHRASE_SPREAD.t_low,
-        t_high=EXP_3B_PHRASE_SPREAD.t_high,
-        top_k_low=EXP_3B_PHRASE_SPREAD.top_k_low,
-        top_k_high=EXP_3B_PHRASE_SPREAD.top_k_high,
-        use_phrases=EXP_3B_PHRASE_SPREAD.use_phrases,
-        spread_backward=EXP_3B_PHRASE_SPREAD.spread_backward,
-        spread_forward=EXP_3B_PHRASE_SPREAD.spread_forward,
-        beam_width=EXP_3B_PHRASE_SPREAD.beam_width,
+        name=EXP_3D_LOGIT_PROBE_TOP3.name,
+        detection_mode=EXP_3D_LOGIT_PROBE_TOP3.detection_mode,
+        probe_delta_threshold=EXP_3D_LOGIT_PROBE_TOP3.probe_delta_threshold,
+        lookahead_surprisal=EXP_3D_LOGIT_PROBE_TOP3.lookahead_surprisal,
+        unprobed_fallback_surprisal=EXP_3D_LOGIT_PROBE_TOP3.unprobed_fallback_surprisal,
+        top_k_low=EXP_3D_LOGIT_PROBE_TOP3.top_k_low,
+        top_k_high=EXP_3D_LOGIT_PROBE_TOP3.top_k_high,
+        use_phrases=EXP_3D_LOGIT_PROBE_TOP3.use_phrases,
+        max_phrases_low=EXP_3D_LOGIT_PROBE_TOP3.max_phrases_low,
+        max_phrases_high=EXP_3D_LOGIT_PROBE_TOP3.max_phrases_high,
+        spread_backward=EXP_3D_LOGIT_PROBE_TOP3.spread_backward,
+        spread_forward=EXP_3D_LOGIT_PROBE_TOP3.spread_forward,
+        max_expanded_positions=EXP_3D_LOGIT_PROBE_TOP3.max_expanded_positions,
+        beam_width=EXP_3D_LOGIT_PROBE_TOP3.beam_width,
+        prior_weight=EXP_3D_LOGIT_PROBE_TOP3.prior_weight,
         top_n=args.top_n,
     )
 

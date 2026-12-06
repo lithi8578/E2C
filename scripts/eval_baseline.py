@@ -16,6 +16,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from e2c.chewing_engine import ChewingEngine, ChunkResult
+from e2c.metrics import chars_equivalent, count_char_matches, sentences_equivalent
 from e2c.parser import Segment
 
 
@@ -48,13 +49,23 @@ def evaluate_dataset(
 ) -> dict:
     total_sents = 0
     exact_sents = 0
+    equiv_sents = 0
     total_chars = 0
     correct_chars = 0
+    equiv_correct_chars = 0
+    pronoun_only_char_diffs = 0
     length_mismatch_sents = 0
 
     latencies_ms: list[float] = []
     by_category: dict[str, dict[str, int]] = defaultdict(
-        lambda: {"sents": 0, "exact_sents": 0, "chars": 0, "correct_chars": 0}
+        lambda: {
+            "sents": 0,
+            "exact_sents": 0,
+            "equiv_sents": 0,
+            "chars": 0,
+            "correct_chars": 0,
+            "equiv_correct_chars": 0,
+        }
     )
     errors: list[CharErrorDetail] = []
     sentence_errors: list[dict] = []
@@ -74,10 +85,15 @@ def evaluate_dataset(
         total_sents += 1
         by_category[category]["sents"] += 1
 
-        if pred_text == gold_text:
+        is_exact = pred_text == gold_text
+        is_equiv = sentences_equivalent(pred_text, gold_text, ignore_pronouns=True)
+        if is_exact:
             exact_sents += 1
             by_category[category]["exact_sents"] += 1
-        else:
+        if is_equiv:
+            equiv_sents += 1
+            by_category[category]["equiv_sents"] += 1
+        if not is_exact:
             sentence_errors.append(
                 {
                     "id": sample_id,
@@ -85,18 +101,20 @@ def evaluate_dataset(
                     "keys": keys,
                     "gold": gold_text,
                     "pred": pred_text,
+                    "pronoun_only_diff": is_equiv,
                 }
             )
 
         if len(pred_text) != len(gold_text):
             length_mismatch_sents += 1
-            # Still count overlapping prefix characters conservatively
-            min_len = min(len(pred_text), len(gold_text))
+            matched, _ = count_char_matches(pred_text, gold_text, ignore_pronouns=False)
+            eq_matched, _ = count_char_matches(pred_text, gold_text, ignore_pronouns=True)
             total_chars += len(gold_text)
             by_category[category]["chars"] += len(gold_text)
-            matched = sum(1 for a, b in zip(pred_text[:min_len], gold_text[:min_len]) if a == b)
             correct_chars += matched
+            equiv_correct_chars += eq_matched
             by_category[category]["correct_chars"] += matched
+            by_category[category]["equiv_correct_chars"] += eq_matched
             continue
 
         # Walk segments aligned 1-to-1 with gold_text
@@ -120,7 +138,15 @@ def evaluate_dataset(
 
                 if pred_ch == gold_ch:
                     correct_chars += 1
+                    equiv_correct_chars += 1
                     by_category[category]["correct_chars"] += 1
+                    by_category[category]["equiv_correct_chars"] += 1
+                    continue
+
+                if chars_equivalent(pred_ch, gold_ch, ignore_pronouns=True):
+                    equiv_correct_chars += 1
+                    pronoun_only_char_diffs += 1
+                    by_category[category]["equiv_correct_chars"] += 1
                     continue
 
                 # Inspect candidate rank for this error
@@ -178,22 +204,27 @@ def evaluate_dataset(
             "total_sentences": total_sents,
             "exact_sentences": exact_sents,
             "sentence_accuracy": exact_sents / total_sents if total_sents else 0.0,
+            "equiv_sentences": equiv_sents,
+            "equiv_sentence_accuracy": equiv_sents / total_sents if total_sents else 0.0,
             "total_zhuyin_chars": total_chars,
             "correct_zhuyin_chars": correct_chars,
             "char_accuracy": correct_chars / total_chars if total_chars else 0.0,
+            "equiv_correct_zhuyin_chars": equiv_correct_chars,
+            "equiv_char_accuracy": equiv_correct_chars / total_chars if total_chars else 0.0,
+            "pronoun_only_char_diffs": pronoun_only_char_diffs,
             "length_mismatch_sentences": length_mismatch_sents,
             "avg_latency_ms": statistics.mean(latencies_ms) if latencies_ms else 0.0,
             "p95_latency_ms": sorted_lat[p95_idx] if sorted_lat else 0.0,
             "error_count": len(errors),
             "rank_buckets": rank_buckets,
             "oracle_char_acc_top3": (
-                (correct_chars + rank_buckets["rank_1_to_3"]) / total_chars
+                (equiv_correct_chars + rank_buckets["rank_1_to_3"]) / total_chars
                 if total_chars
                 else 0.0
             ),
             "oracle_char_acc_top20": (
                 (
-                    correct_chars
+                    equiv_correct_chars
                     + rank_buckets["rank_1_to_3"]
                     + rank_buckets["rank_4_to_20"]
                 )
@@ -210,22 +241,29 @@ def evaluate_dataset(
 
 def _print_report(report: dict, *, show_errors: int) -> None:
     s = report["summary"]
-    print("=" * 64)
-    print("Phase 1 Baseline 評測報告（純 libchewing，未接語言模型）")
-    print("=" * 64)
-    print(f"總句數         : {s['total_sentences']}（長度不齊：{s['length_mismatch_sentences']}）")
-    print(f"整句全對率     : {s['sentence_accuracy']*100:.2f}% ({s['exact_sentences']}/{s['total_sentences']})")
-    print(f"逐字正確率     : {s['char_accuracy']*100:.2f}% ({s['correct_zhuyin_chars']}/{s['total_zhuyin_chars']})")
-    print(f"平均 / P95 耗時: {s['avg_latency_ms']:.2f} ms / {s['p95_latency_ms']:.2f} ms")
+    print("=" * 72)
+    print("Phase 1 Baseline 評測報告（純 libchewing，記憶體隔離詞庫，未接語言模型）")
+    print("=" * 72)
+    print(f"總句數             : {s['total_sentences']}（長度不齊：{s['length_mismatch_sentences']}）")
+    print(f"整句全對率 (嚴格)  : {s['sentence_accuracy']*100:.2f}% ({s['exact_sentences']}/{s['total_sentences']})")
+    print(f"整句全對率 (忽略他她): {s['equiv_sentence_accuracy']*100:.2f}% ({s['equiv_sentences']}/{s['total_sentences']})")
+    print(f"逐字正確率 (嚴格)  : {s['char_accuracy']*100:.2f}% ({s['correct_zhuyin_chars']}/{s['total_zhuyin_chars']})")
+    print(
+        f"逐字正確率 (忽略他她): {s['equiv_char_accuracy']*100:.2f}% "
+        f"({s['equiv_correct_zhuyin_chars']}/{s['total_zhuyin_chars']}，他她/你妳差異：{s['pronoun_only_char_diffs']} 字)"
+    )
+    print(f"平均 / P95 耗時    : {s['avg_latency_ms']:.2f} ms / {s['p95_latency_ms']:.2f} ms")
     print()
 
-    print("--- 各分類表現 ---")
+    print("--- 各分類表現（括號內為忽略 他/她、你/妳） ---")
     for cat, stats in report["by_category"].items():
         s_acc = stats["exact_sents"] / stats["sents"] * 100 if stats["sents"] else 0.0
+        se_acc = stats["equiv_sents"] / stats["sents"] * 100 if stats["sents"] else 0.0
         c_acc = stats["correct_chars"] / stats["chars"] * 100 if stats["chars"] else 0.0
+        ce_acc = stats["equiv_correct_chars"] / stats["chars"] * 100 if stats["chars"] else 0.0
         print(
-            f"  {cat:<15s} | 句準確率 {s_acc:6.2f}% ({stats['exact_sents']:3d}/{stats['sents']:3d}) | "
-            f"字準確率 {c_acc:6.2f}% ({stats['correct_chars']:4d}/{stats['chars']:4d})"
+            f"  {cat:<15s} | 句 {s_acc:5.1f}% ({se_acc:5.1f}%) | "
+            f"字 {c_acc:5.2f}% ({ce_acc:5.2f}%)"
         )
     print()
 

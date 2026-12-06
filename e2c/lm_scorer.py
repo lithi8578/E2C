@@ -46,6 +46,16 @@ class CharScore:
     is_merged_token: bool
 
 
+@dataclass(frozen=True)
+class CandidateProbe:
+    """Zero-cost single-forward logit comparison result at one character position."""
+
+    char_index: int
+    best_delta: float | None  # max(logP(cand) - logP(current_span)) over single-token candidates
+    best_candidate: str | None
+    has_unprobed: bool
+
+
 @dataclass
 class SentenceScore:
     """Full scoring output for one sentence."""
@@ -169,6 +179,7 @@ class LlamaCppScorer:
         *,
         n_ctx: int = 512,
         n_threads: int | None = None,
+        n_gpu_layers: int = 0,
         prefix: str = "\n",
         verbose: bool = False,
     ) -> None:
@@ -184,6 +195,7 @@ class LlamaCppScorer:
         self._np = np
         self.model_path = str(model_path)
         self.prefix = prefix
+        self.n_gpu_layers = n_gpu_layers
         threads = n_threads if n_threads is not None else min(os.cpu_count() or 4, 6)
 
         t0 = time.perf_counter()
@@ -192,7 +204,7 @@ class LlamaCppScorer:
             n_ctx=n_ctx,
             n_threads=threads,
             n_threads_batch=threads,
-            n_gpu_layers=0,
+            n_gpu_layers=n_gpu_layers,
             logits_all=True,
             verbose=verbose,
         )
@@ -210,6 +222,7 @@ class LlamaCppScorer:
         self._last_tokens: list[int] = []
         self._last_token_lps: list[float] = []
         self._sentence_lp_cache: dict[str, float] = {}
+        self._piece_tok_cache: dict[str, list[int]] = {}
         self.score_calls: int = 0
         self.cache_hits: int = 0
         self.kv_prefix_reused_tokens: int = 0
@@ -290,14 +303,145 @@ class LlamaCppScorer:
             "Unable to access logits buffer (`scores` / `eval_logits`) on Llama instance."
         )
 
-    def _token_logprob_from_row(self, logits_row, target_id: int) -> float:
-        """Compute exact log-softmax probability for a single target token ID without full-vocab copy."""
+    def _row_lse(self, logits_row) -> tuple[object, float]:
+        """Compute log-sum-exp for one logit row once so multiple candidate probes are O(1)."""
         np = self._np
         row = np.asarray(logits_row, dtype=np.float32)
         m = float(np.max(row))
-        # Use float64 accumulation for numerical stability over 150k+ vocab
         lse = m + float(np.log(np.sum(np.exp((row - m).astype(np.float64)))))
+        return row, lse
+
+    def _token_logprob_from_row(self, logits_row, target_id: int) -> float:
+        """Compute exact log-softmax probability for a single target token ID without full-vocab copy."""
+        row, lse = self._row_lse(logits_row)
         return float(row[target_id]) - lse
+
+    def _tokenize_piece(self, piece: str) -> list[int]:
+        cached = self._piece_tok_cache.get(piece)
+        if cached is not None:
+            return cached
+        toks = list(self._llm.tokenize(piece.encode("utf-8"), add_bos=False, special=False))
+        self._piece_tok_cache[piece] = toks
+        return toks
+
+    def probe_candidates_single_pass(
+        self,
+        text: str,
+        candidates_by_pos: dict[int, Sequence[str]],
+    ) -> tuple[SentenceScore, dict[int, CandidateProbe]]:
+        """Score `text` in ONE forward pass and probe Top-K candidates directly from cached logits.
+
+        Zero additional model forward passes are executed for probing!
+        """
+        t0 = time.perf_counter()
+        if not text:
+            empty = SentenceScore(
+                text="",
+                total_logprob=0.0,
+                mean_surprisal_per_char=0.0,
+                mean_surprisal_per_token=0.0,
+                elapsed_ms=0.0,
+            )
+            return empty, {}
+
+        text_tokens = list(
+            self._llm.tokenize(text.encode("utf-8"), add_bos=False, special=False)
+        )
+        full_tokens = self._prefix_tokens + text_tokens
+
+        # Full pass so every position's logit row in `logits_matrix` is live and exact
+        self._llm.reset()
+        self._llm.eval(full_tokens)
+        logits_matrix = self._get_logits_matrix()
+
+        prefix_len = len(self._prefix_tokens)
+        all_lps: list[float] = []
+        row_cache: dict[int, tuple[object, float]] = {}
+
+        for pos in range(1, len(full_tokens)):
+            row_idx = pos - 1
+            row, lse = self._row_lse(logits_matrix[row_idx])
+            if row_idx >= prefix_len - 1:
+                row_cache[row_idx] = (row, lse)
+            all_lps.append(float(row[full_tokens[pos]]) - lse)
+
+        self._last_tokens = list(full_tokens)
+        self._last_token_lps = all_lps
+
+        token_logprobs = all_lps[prefix_len - 1 :]
+        total_lp = sum(token_logprobs)
+        self._sentence_lp_cache[text] = total_lp
+        self.score_calls += 1
+
+        token_bytes = [self._detokenize_single(tid) for tid in text_tokens]
+        token_scores, char_scores = align_token_logprobs_to_chars(
+            text, text_tokens, token_bytes, token_logprobs
+        )
+
+        # Map exact character-start positions to their TokenScore (handles merged tokens & byte splits)
+        start_char_to_token: dict[int, TokenScore] = {}
+        for ts in token_scores:
+            c0, c1 = ts.char_span
+            if c0 < c1 and c0 not in start_char_to_token:
+                start_char_to_token[c0] = ts
+
+        probes: dict[int, CandidateProbe] = {}
+        n_chars = len(char_scores)
+
+        for char_idx, cand_list in candidates_by_pos.items():
+            ts = start_char_to_token.get(char_idx)
+            if ts is None:
+                # Position is in the middle of a merged multi-char token
+                probes[char_idx] = CandidateProbe(
+                    char_index=char_idx,
+                    best_delta=None,
+                    best_candidate=None,
+                    has_unprobed=True,
+                )
+                continue
+
+            row_idx = prefix_len + ts.token_index - 1
+            row, lse = row_cache[row_idx]
+            best_delta: float | None = None
+            best_cand: str | None = None
+            has_unprobed = False
+
+            for cand in cand_list:
+                clen = len(cand)
+                if clen == 0 or char_idx + clen > n_chars:
+                    continue
+                if text[char_idx : char_idx + clen] == cand:
+                    continue
+                cand_ids = self._tokenize_piece(cand)
+                if len(cand_ids) != 1:
+                    has_unprobed = True
+                    continue
+
+                cand_lp = float(row[cand_ids[0]]) - lse
+                curr_lp = -sum(char_scores[j].surprisal for j in range(char_idx, char_idx + clen))
+                delta = cand_lp - curr_lp
+                if best_delta is None or delta > best_delta:
+                    best_delta = delta
+                    best_cand = cand
+
+            probes[char_idx] = CandidateProbe(
+                char_index=char_idx,
+                best_delta=best_delta,
+                best_candidate=best_cand,
+                has_unprobed=has_unprobed,
+            )
+
+        elapsed_ms = (time.perf_counter() - t0) * 1000.0
+        sent_score = SentenceScore(
+            text=text,
+            total_logprob=total_lp,
+            mean_surprisal_per_char=-total_lp / n_chars,
+            mean_surprisal_per_token=-total_lp / max(len(text_tokens), 1),
+            elapsed_ms=elapsed_ms,
+            tokens=token_scores,
+            chars=char_scores,
+        )
+        return sent_score, probes
 
     def _detokenize_single(self, token_id: int) -> bytes:
         try:

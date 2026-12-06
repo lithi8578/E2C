@@ -222,7 +222,13 @@ def load_sighan_dir(sighan_dir: Path, *, max_len: int = 40, min_len: int = 6) ->
     seen: set[str] = set()
     items: list[dict[str, str]] = []
 
-    files = sorted(p for p in sighan_dir.rglob("*") if p.is_file() and p.suffix in {".txt", ".tsv", ""})
+    files = sorted(
+        p
+        for p in sighan_dir.rglob("*")
+        if p.is_file()
+        and p.suffix in {".txt", ".tsv", ""}
+        and "error" not in p.name.lower()
+    )
     for file_path in files:
         with file_path.open("r", encoding="utf-8", errors="ignore") as f:
             for line in f:

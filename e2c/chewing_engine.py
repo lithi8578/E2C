@@ -4,7 +4,10 @@ from __future__ import annotations
 
 import ctypes
 import ctypes.util
+import shutil
+import tempfile
 from dataclasses import dataclass, field
+from pathlib import Path
 from typing import Sequence
 
 from .keymap import SyllableToken, split_keystrokes_to_syllables
@@ -13,6 +16,21 @@ from .parser import Segment, parse_input
 # libchewing internal preedit buffer typically caps around 39-50 chars.
 # Keep chunks safely below that limit so libchewing never auto-commits mid-segment.
 DEFAULT_CHUNK_SIZE = 28
+
+
+# Archaic Big5 variants that collide with common Simplified Chinese characters
+_SIMPLIFIED_COLLISION_CHARS: frozenset[str] = frozenset("确复")
+
+
+def is_traditional_text(text: str) -> bool:
+    """Return True if all chars fit in Big5/CP950 and avoid Simplified-collision variants."""
+    if any(ch in _SIMPLIFIED_COLLISION_CHARS for ch in text):
+        return False
+    try:
+        text.encode("cp950")
+        return True
+    except UnicodeEncodeError:
+        return False
 
 
 @dataclass
@@ -41,6 +59,8 @@ class ChunkResult:
     raw_keys: str
     default_text: str
     positions: list[PositionCandidates]
+    expected_len: int = 0
+    length_mismatch: bool = False
 
 
 @dataclass
@@ -96,15 +116,35 @@ class ChewingEngine:
         lib_path: str | None = None,
         max_chi_symbol_len: int = 39,
         chunk_size: int = DEFAULT_CHUNK_SIZE,
+        isolated_user_dict: bool = True,
+        filter_simplified: bool = True,
     ) -> None:
         self._lib = _load_libchewing(lib_path)
         self._bind_functions()
         self.max_chi_symbol_len = max_chi_symbol_len
         self.chunk_size = chunk_size
-        self._ctx = self._lib.chewing_new()
+        self.isolated_user_dict = isolated_user_dict
+        self.filter_simplified = filter_simplified
+        self._temp_dir: str | None = None
+        self._ctx = self._create_context(isolated_user_dict=isolated_user_dict)
         if not self._ctx:
-            raise RuntimeError("chewing_new() returned NULL")
+            raise RuntimeError("chewing_new() / chewing_new2() returned NULL")
         self._configure_context()
+
+    def _create_context(self, *, isolated_user_dict: bool) -> int | None:
+        """Create a ChewingContext, isolating the user dictionary when requested."""
+        if isolated_user_dict and hasattr(self._lib, "chewing_new2"):
+            # 1. Preferred: SQLite in-memory user dictionary (zero disk state, zero contamination)
+            ctx = self._lib.chewing_new2(None, b":memory:", None, None)
+            if ctx:
+                return ctx
+            # 2. Fallback: fresh temporary file for libchewing builds without ":memory:" support
+            self._temp_dir = tempfile.mkdtemp(prefix="e2c_chewing_")
+            user_path = str(Path(self._temp_dir) / "uhash.dat").encode("utf-8")
+            ctx = self._lib.chewing_new2(None, user_path, None, None)
+            if ctx:
+                return ctx
+        return self._lib.chewing_new()
 
     def _bind_functions(self) -> None:
         lib = self._lib
@@ -114,6 +154,10 @@ class ChewingEngine:
 
         lib.chewing_new.argtypes = []
         lib.chewing_new.restype = c_void_p
+
+        if hasattr(lib, "chewing_new2"):
+            lib.chewing_new2.argtypes = [c_char_p, c_char_p, c_void_p, c_void_p]
+            lib.chewing_new2.restype = c_void_p
 
         lib.chewing_delete.argtypes = [c_void_p]
         lib.chewing_delete.restype = None
@@ -212,6 +256,9 @@ class ChewingEngine:
         if getattr(self, "_ctx", None):
             self._lib.chewing_delete(self._ctx)
             self._ctx = None
+        if getattr(self, "_temp_dir", None):
+            shutil.rmtree(self._temp_dir, ignore_errors=True)
+            self._temp_dir = None
 
     def __enter__(self) -> "ChewingEngine":
         return self
@@ -265,6 +312,8 @@ class ChewingEngine:
                         continue
                     cand = raw.decode("utf-8")
                     if cand in seen:
+                        continue
+                    if self.filter_simplified and not is_traditional_text(cand):
                         continue
                     seen.add(cand)
                     all_cands.append(cand)
@@ -326,6 +375,8 @@ class ChewingEngine:
             raw_keys="".join(s.keys for s in syllables),
             default_text=default_text,
             positions=positions,
+            expected_len=len(syllables),
+            length_mismatch=(len(default_text) != len(syllables)),
         )
 
     def decode_line(

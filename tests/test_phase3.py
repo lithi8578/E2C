@@ -8,11 +8,13 @@ from e2c.beam_decoder import (
     EXP_3A_CHAR_ONLY,
     EXP_3B_PHRASE_SPREAD,
     EXP_3C_WITH_PRIOR,
+    EXP_3D_LOGIT_PROBE_TOP3,
     rerank_decode_result,
 )
-from e2c.chewing_engine import ChunkResult, DecodeResult, PositionCandidates
+from e2c.chewing_engine import ChunkResult, DecodeResult, PositionCandidates, is_traditional_text
 from e2c.keymap import SyllableToken
-from e2c.lm_scorer import CharScore, SentenceScore
+from e2c.lm_scorer import CandidateProbe, CharScore, SentenceScore
+from e2c.metrics import chars_equivalent, sentences_equivalent
 from e2c.parser import Segment
 
 
@@ -159,6 +161,74 @@ class TestPhase3BeamDecoder(unittest.TestCase):
         res_3b = rerank_decode_result(dec, scorer, EXP_3B_PHRASE_SPREAD)
         self.assertEqual(res_3b.best_text, "我不想在Linux")
         self.assertIn(3, res_3b.expanded_tiers)
+
+    def test_exp3d_logit_probe_ignores_high_surprisal_correct_start(self) -> None:
+        """Exp 3D: skips high-surprisal sentence-start char '這' when probe delta < 0,
+        while rescuing '部會' -> '不會' where probe delta > 0 with minimal LM calls."""
+        default_text = "這部會"
+        positions = [
+            PositionCandidates(0, "這", SyllableToken("5k4", "ㄓㄜˋ"), [], ["這", "浙", "蔗"]),
+            PositionCandidates(1, "部", SyllableToken("1j4", "ㄅㄨˋ"), ["部會", "不會"], ["不", "部", "布"]),
+            PositionCandidates(2, "會", SyllableToken("cjo4", "ㄏㄨㄟˋ"), [], ["會", "惠", "繪"]),
+        ]
+        dec = DecodeResult(
+            raw_input="5k41j4cjo4",
+            default_text=default_text,
+            segments=[ChunkResult("5k41j4cjo4", default_text, positions, expected_len=3, length_mismatch=False)],
+        )
+
+        # Notice pos 0 ('這') has HUGE surprisal (15.7), yet negative probe delta (-6.0)!
+        base_chars = [
+            CharScore(0, "這", 15.7, 15.7, (0, 1), False),
+            CharScore(1, "部", 6.0, 6.0, (1, 2), False),
+            CharScore(2, "會", 1.5, 1.5, (2, 3), False),
+        ]
+
+        class _ProbeMockScorer(_MockScorer):
+            def probe_candidates_single_pass(self, text, candidates_by_pos):
+                score = self.score_sentence(text, align_chars=True)
+                probes = {
+                    0: CandidateProbe(0, best_delta=-6.0, best_candidate="浙", has_unprobed=False),
+                    1: CandidateProbe(1, best_delta=+4.2, best_candidate="不會", has_unprobed=False),
+                    2: CandidateProbe(2, best_delta=-3.5, best_candidate="惠", has_unprobed=False),
+                }
+                return score, probes
+
+        scorer = _ProbeMockScorer(
+            base_chars=base_chars,
+            sentence_scores={
+                "這不會": -15.0,
+                "這部會": -23.0,
+                "這布會": -35.0,
+            },
+        )
+        res_3d = rerank_decode_result(dec, scorer, EXP_3D_LOGIT_PROBE_TOP3)
+        self.assertEqual(res_3d.best_text, "這不會")
+        # Pos 0 ('這') was NOT falsely expanded despite surprisal=15.7!
+        self.assertNotIn(0, res_3d.expanded_tiers)
+        self.assertIn(1, res_3d.expanded_tiers)
+
+    def test_length_mismatch_returns_default_safely(self) -> None:
+        dec = DecodeResult(
+            raw_input="q06u7",
+            default_text="便",
+            segments=[ChunkResult("q06u7", "便", [], expected_len=2, length_mismatch=True)],
+        )
+        scorer = _MockScorer(base_chars=[], sentence_scores={"便": -5.0})
+        res = rerank_decode_result(dec, scorer, EXP_3D_LOGIT_PROBE_TOP3)
+        self.assertEqual(res.best_text, "便")
+
+    def test_traditional_filter_and_pronoun_metrics(self) -> None:
+        for trad in ("寫", "個", "這", "隨", "亂", "滷", "莓", "截", "簿", "檔", "程式"):
+            self.assertTrue(is_traditional_text(trad), f"Expected Traditional: {trad}")
+        for simp in ("写", "个", "这", "随", "乱", "选", "确"):
+            self.assertFalse(is_traditional_text(simp), f"Expected Simplified filtered: {simp}")
+
+        self.assertTrue(chars_equivalent("他", "她", ignore_pronouns=True))
+        self.assertTrue(chars_equivalent("你", "妳", ignore_pronouns=True))
+        self.assertFalse(chars_equivalent("他", "她", ignore_pronouns=False))
+        self.assertTrue(sentences_equivalent("他很開心", "她很開心", ignore_pronouns=True))
+        self.assertFalse(sentences_equivalent("他很開心", "她很開心", ignore_pronouns=False))
 
 
 if __name__ == "__main__":
