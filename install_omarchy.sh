@@ -9,9 +9,17 @@ INSTALL_DIR="$HOME/.local/share/e2c"
 MODEL_DIR="$INSTALL_DIR/models"
 BIN_DIR="$HOME/.local/bin"
 MODEL_NAME="${E2C_MODEL_NAME:-Qwen3-0.6B-Q4_K_M.gguf}"
-BUILD_DIR="${E2C_BUILD_DIR:-$INSTALL_DIR/build}"
 
-echo "=== [1/3] 安裝系統相依套件（libchewing、編譯工具、curl） ==="
+CLEANUP_BUILD=0
+if [[ -n "${E2C_BUILD_DIR:-}" ]]; then
+  BUILD_DIR="$E2C_BUILD_DIR"
+else
+  BUILD_DIR="$(mktemp -d /tmp/e2c-build-XXXXXX)"
+  CLEANUP_BUILD=1
+  trap '[[ "$CLEANUP_BUILD" -eq 1 ]] && rm -rf "$BUILD_DIR"' EXIT
+fi
+
+echo "=== [1/3] 安裝系統相依套件（libchewing、curl） ==="
 sudo pacman -S --needed --noconfirm libchewing curl
 
 mkdir -p "$MODEL_DIR" "$BIN_DIR"
@@ -23,16 +31,35 @@ if [[ -x "$SCRIPT_DIR/bin/e2c" && "${E2C_FORCE_BUILD:-0}" != "1" ]]; then
   echo "已安裝打包內的單一執行檔：$BIN_DIR/e2c"
 else
   sudo pacman -S --needed --noconfirm base-devel cmake ninja git
-  CMAKE_EXTRA=()
-  if [[ -n "${E2C_LLAMA_CPP_DIR:-}" && -f "${E2C_LLAMA_CPP_DIR}/CMakeLists.txt" ]]; then
-    CMAKE_EXTRA+=("-DE2C_LLAMA_CPP_DIR=${E2C_LLAMA_CPP_DIR}")
+
+  # Guard parallel jobs on <= 8GB RAM machines so g++ compiling llama.cpp won't OOM
+  if [[ -n "${E2C_BUILD_JOBS:-}" ]]; then
+    JOBS="$E2C_BUILD_JOBS"
+  else
+    CORES="$(nproc)"
+    MEM_KB="$(awk '/MemTotal:/ {print $2}' /proc/meminfo 2>/dev/null || echo 0)"
+    if [[ "$MEM_KB" -gt 0 && "$MEM_KB" -le 9437184 ]]; then
+      JOBS=$(( CORES < 3 ? CORES : 3 ))
+    else
+      JOBS="$CORES"
+    fi
   fi
-  cmake -S "$SCRIPT_DIR/cpp" -B "$BUILD_DIR" -G Ninja \
-    -DCMAKE_BUILD_TYPE=Release \
-    -DE2C_NATIVE_CPU=ON \
-    -DE2C_BUILD_TESTS=OFF \
-    "${CMAKE_EXTRA[@]}"
-  cmake --build "$BUILD_DIR" --target e2c -j
+  echo "使用 ${JOBS} 個平行編譯工作（可用 E2C_BUILD_JOBS 覆寫）..."
+
+  CMAKE_ARGS=(
+    -S "$SCRIPT_DIR/cpp"
+    -B "$BUILD_DIR"
+    -G Ninja
+    -DCMAKE_BUILD_TYPE=Release
+    -DE2C_NATIVE_CPU=ON
+    -DE2C_BUILD_TESTS=OFF
+  )
+  if [[ -n "${E2C_LLAMA_CPP_DIR:-}" && -f "${E2C_LLAMA_CPP_DIR}/CMakeLists.txt" ]]; then
+    CMAKE_ARGS+=("-DE2C_LLAMA_CPP_DIR=${E2C_LLAMA_CPP_DIR}")
+  fi
+
+  cmake "${CMAKE_ARGS[@]}"
+  cmake --build "$BUILD_DIR" --target e2c -j "$JOBS"
   strip "$BUILD_DIR/e2c" || true
   cp -f "$BUILD_DIR/e2c" "$BIN_DIR/e2c"
   chmod +x "$BIN_DIR/e2c"
