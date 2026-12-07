@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import argparse
+import os
 import sys
+from pathlib import Path
 
 from .beam_decoder import EXP_3D_LOGIT_PROBE_TOP3, BeamConfig, rerank_decode_result
 from .chewing_engine import ChewingEngine, ChunkResult
@@ -11,6 +13,26 @@ from .clipboard import copy_osc52
 from .keymap import keys_to_zhuyin
 from .lm_scorer import LlamaCppScorer
 from .parser import Segment, parse_input
+
+DEFAULT_MODEL_NAME = "qwen2.5-0.5b-instruct-q4_k_m.gguf"
+
+
+def _resolve_model_path(explicit: str | None, *, no_model: bool) -> str | None:
+    if no_model:
+        return None
+    if explicit:
+        return explicit
+    env_model = os.environ.get("E2C_MODEL")
+    if env_model and Path(env_model).is_file():
+        return env_model
+    candidates = [
+        Path.home() / ".local" / "share" / "e2c" / "models" / DEFAULT_MODEL_NAME,
+        Path.cwd() / "models" / DEFAULT_MODEL_NAME,
+    ]
+    for path in candidates:
+        if path.is_file():
+            return str(path)
+    return None
 
 
 def _print_result(
@@ -75,7 +97,12 @@ def main(argv: list[str] | None = None) -> int:
         "--model",
         type=str,
         default=None,
-        help="輕量 GGUF 模型路徑；不指定則只用純 libchewing 輸出",
+        help="輕量 GGUF 模型路徑（未指定時自動尋找 $E2C_MODEL 或 ~/.local/share/e2c/models/）",
+    )
+    parser.add_argument(
+        "--no-model",
+        action="store_true",
+        help="停用語言模型，只用純 libchewing 即時輸出",
     )
     parser.add_argument(
         "-n",
@@ -132,14 +159,15 @@ def main(argv: list[str] | None = None) -> int:
     )
     args = parser.parse_args(argv)
 
+    resolved_model = _resolve_model_path(args.model, no_model=args.no_model)
     scorer = (
         LlamaCppScorer(
-            args.model,
+            resolved_model,
             n_threads=args.threads,
             n_gpu_layers=args.gpu_layers,
             prefix=args.prefix,
         )
-        if args.model and not args.zhuyin_only
+        if resolved_model and not args.zhuyin_only
         else None
     )
     beam_cfg = BeamConfig(
@@ -196,7 +224,7 @@ def main(argv: list[str] | None = None) -> int:
                     handle_line(line, engine)
             return 0
 
-        mode = f"LM Beam Search ({args.model})" if scorer else "純 libchewing"
+        mode = f"LM Beam Search ({Path(resolved_model).name})" if (scorer and resolved_model) else "純 libchewing"
         print(
             f"E2C REPL [{mode}]（輸入注音亂碼按 Enter，標點/英文用 `...` 包裹，Ctrl+D 離開）",
             file=sys.stderr,
