@@ -5,8 +5,8 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 INSTALL_DIR="$HOME/.local/share/e2c"
 BIN_DIR="$HOME/.local/bin"
-MODEL_NAME="qwen2.5-0.5b-instruct-q4_k_m.gguf"
-MODEL_URL="https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/main/${MODEL_NAME}"
+MODEL_NAME="${E2C_MODEL_NAME:-Qwen3-0.6B-Q4_K_M.gguf}"
+MODEL_URL="${E2C_MODEL_URL:-https://huggingface.co/unsloth/Qwen3-0.6B-GGUF/resolve/main/${MODEL_NAME}}"
 
 echo "=== [1/4] 安裝系統相依套件（libchewing） ==="
 sudo pacman -S --needed --noconfirm libchewing
@@ -33,17 +33,17 @@ if command -v uv >/dev/null 2>&1; then
   # Pin Python 3.12 via uv so prebuilt CPU wheel for llama-cpp-python installs in seconds
   uv venv --python 3.12 .venv
   uv pip install --python .venv/bin/python -e .
-  uv pip install --python .venv/bin/python llama-cpp-python \
+  uv pip install --python .venv/bin/python "llama-cpp-python>=0.3.9" \
     --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
 else
   python3 -m venv .venv
   .venv/bin/pip install --upgrade pip
   .venv/bin/pip install -e .
-  if ! .venv/bin/pip install llama-cpp-python \
+  if ! .venv/bin/pip install "llama-cpp-python>=0.3.9" \
     --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu; then
     echo "找不到對應預編譯 wheel，改為本機編譯 llama-cpp-python（需要 cmake / base-devel）..."
     sudo pacman -S --needed --noconfirm base-devel cmake
-    .venv/bin/pip install llama-cpp-python
+    .venv/bin/pip install "llama-cpp-python>=0.3.9"
   fi
 fi
 
@@ -68,5 +68,5 @@ fi
 echo ""
 echo "快速測試："
 echo "  printf 'u/ jp6gj4y4xj04a83\n' | e2c"
-echo "  e2c            # 進入互動輸入模式（自動載入 Qwen2.5-0.5B + OSC 52 複製）"
+echo "  e2c            # 進入互動輸入模式（自動載入 Qwen3-0.6B + OSC 52 複製）"
 echo "  e2c --no-model # 零延遲純 libchewing 模式"

@@ -23,7 +23,8 @@ cp pyproject.toml install_omarchy.sh "$PKG_ROOT/"
 cp e2c/*.py "$PKG_ROOT/e2c/"
 chmod +x "$PKG_ROOT/install_omarchy.sh"
 
-MODEL_PATH="models/qwen2.5-0.5b-instruct-q4_k_m.gguf"
+MODEL_NAME="${E2C_MODEL_NAME:-Qwen3-0.6B-Q4_K_M.gguf}"
+MODEL_PATH="models/${MODEL_NAME}"
 if [[ "$INCLUDE_MODEL" -eq 1 && -f "$MODEL_PATH" ]]; then
   mkdir -p "$PKG_ROOT/models"
   cp "$MODEL_PATH" "$PKG_ROOT/models/"

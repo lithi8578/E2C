@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import argparse
-import os
 import sys
 from pathlib import Path
 
@@ -12,27 +11,15 @@ from .chewing_engine import ChewingEngine, ChunkResult
 from .clipboard import copy_osc52
 from .keymap import keys_to_zhuyin
 from .lm_scorer import LlamaCppScorer
+from .models import DEFAULT_MODEL_KEY, DEFAULT_MODEL_NAME, MODEL_REGISTRY, resolve_model_path
 from .parser import Segment, parse_input
-
-DEFAULT_MODEL_NAME = "qwen2.5-0.5b-instruct-q4_k_m.gguf"
 
 
 def _resolve_model_path(explicit: str | None, *, no_model: bool) -> str | None:
-    if no_model:
-        return None
-    if explicit:
-        return explicit
-    env_model = os.environ.get("E2C_MODEL")
-    if env_model and Path(env_model).is_file():
-        return env_model
-    candidates = [
-        Path.home() / ".local" / "share" / "e2c" / "models" / DEFAULT_MODEL_NAME,
-        Path.cwd() / "models" / DEFAULT_MODEL_NAME,
-    ]
-    for path in candidates:
-        if path.is_file():
-            return str(path)
-    return None
+    path, notice = resolve_model_path(explicit, no_model=no_model)
+    if notice:
+        print(notice, file=sys.stderr)
+    return path
 
 
 def _print_result(
@@ -97,7 +84,15 @@ def main(argv: list[str] | None = None) -> int:
         "--model",
         type=str,
         default=None,
-        help="輕量 GGUF 模型路徑（未指定時自動尋找 $E2C_MODEL 或 ~/.local/share/e2c/models/）",
+        help=(
+            f"輕量 GGUF 模型路徑或預設代號（預設自動尋找 {DEFAULT_MODEL_NAME}，"
+            "可用 --list-models 查看支援清單）"
+        ),
+    )
+    parser.add_argument(
+        "--list-models",
+        action="store_true",
+        help="列出內建支援的模型預設代號與下載網址後結束",
     )
     parser.add_argument(
         "--no-model",
@@ -159,7 +154,19 @@ def main(argv: list[str] | None = None) -> int:
     )
     args = parser.parse_args(argv)
 
-    resolved_model = _resolve_model_path(args.model, no_model=args.no_model)
+    if args.list_models:
+        for key, spec in MODEL_REGISTRY.items():
+            tag = " [預設]" if key == DEFAULT_MODEL_KEY else ""
+            print(f"{key}{tag}  ({spec.approx_size_mb} MB)  {spec.filename}")
+            print(f"    {spec.notes}")
+            print(f"    {spec.url}")
+        return 0
+
+    try:
+        resolved_model = _resolve_model_path(args.model, no_model=args.no_model)
+    except FileNotFoundError as exc:
+        print(f"[錯誤] {exc}", file=sys.stderr)
+        return 2
     scorer = (
         LlamaCppScorer(
             resolved_model,
