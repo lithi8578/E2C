@@ -22,3 +22,8 @@ data/memories/
 
 # Colab 編譯快取（CUDA 版 llama-cpp-python）
 cache/
+
+# C++ 編譯輸出
+cpp/build/
+build/
+e2c-omarchy-bundle.tar.gz

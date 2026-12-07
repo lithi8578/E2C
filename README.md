@@ -109,3 +109,21 @@ python3 scripts/eval_phase3.py \
 # (4) 直接用互動式 REPL 試打看看（輸出前 3 名機率 + OSC 52 複製）
 python3 -m e2c.cli -m models/qwen2.5-0.5b-instruct-q4_k_m.gguf -n 3 -c
 ```
+
+### 7. Phase 5 正式版：C++20 單一執行檔（靜態內嵌 `llama.cpp` + 自動下載模型 + 預設關閉 Daemon）
+
+```bash
+# 編譯 C++ 單一執行檔與單元測試（僅需 g++、cmake、ninja、libchewing3、curl）
+cmake -S cpp -B cpp/build -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake --build cpp/build -j
+./cpp/build/e2c_tests
+
+# 直接執行（找不到模型時自動從 Hugging Face 下載 Qwen3-0.6B-Q4_K_M.gguf，約 378 MB）
+printf 'u/ jp6gj4y4xj04a83\n' | ./cpp/build/e2c -c
+./cpp/build/e2c -c
+
+# 選用背景常駐（預設關閉，對 8GB RAM 舊電腦零常駐開銷；閒置 300 秒自動退出釋放記憶體）
+./cpp/build/e2c daemon start --idle-timeout 300
+printf 'ji3vu,3xk7u ek4t/6g4\n' | ./cpp/build/e2c --daemon
+./cpp/build/e2c daemon stop
+```
