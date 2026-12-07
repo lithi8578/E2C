@@ -1,0 +1,4 @@
+data/partB/partB_all.jsonl：Part B 完整 409 句
+data/partB/dev.jsonl（245 句） / data/partB/test.jsonl（164 句）
+data/dev.jsonl：334 句（Part A 89 句 + Part B dev 245 句，用來調參與選模型）
+data/test.jsonl：164 句（Part B test，保留到最後定案再跑唯一一次）

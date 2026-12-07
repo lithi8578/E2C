@@ -1,0 +1,15 @@
+[13:08:49] >>> 檢查 GPU 狀態
+Tesla T4, 15360 MiB, 580.82.07
+[13:08:49] >>> 安裝 libchewing3 與 huggingface_hub
+W: Skipping acquire of configured file 'main/source/Sources' as repository 'https://r2u.stat.illinois.edu/ubuntu noble InRelease' does not seem to provide it (sources.list entry misspelt?)
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+datasets 4.8.5 requires huggingface-hub<2.0,>=0.25.0, but you have huggingface-hub 2.6.0 which is incompatible.
+[13:09:09] >>> 嘗試預編譯 CUDA wheel (cu124)...
+[13:11:30] >>> 嘗試預編譯 CUDA wheel (cu123)...
+[13:11:31] >>> 嘗試預編譯 CUDA wheel (cu122)...
+[13:11:33] >>> 嘗試預編譯 CUDA wheel (cu121)...
+[13:11:34] >>> 沒有可用的預編譯 CUDA wheel，現場針對 T4 (SM75) 編譯 CUDA 版（通常 10–20 分鐘）
+[13:11:34]     完整編譯紀錄：/content/E2C/pip_build.log（下面只顯示進度行）
+  ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+  Successfully installed packaging-26.4 pathspec-1.1.1 scikit-build-core-1.1.2
+  Successfully installed cmake-4.5.1 ninja-1.13.2

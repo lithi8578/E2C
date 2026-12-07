@@ -53,7 +53,7 @@ def run_experiment(
     top3_hit_sents = 0
     top3_equiv_sents = 0
 
-    for sample, dec in zip(samples, decoded_cache):
+    for idx, (sample, dec) in enumerate(zip(samples, decoded_cache), start=1):
         scorer.clear_cache()
         gold = str(sample["text"])
         base_pred = dec.default_text
@@ -63,6 +63,11 @@ def run_experiment(
 
         latencies_ms.append(res.elapsed_ms)
         eval_counts.append(res.lm_eval_count)
+        if idx % 25 == 0 or idx == len(samples):
+            print(
+                f"    進度 {idx}/{len(samples)} | 平均 {statistics.mean(latencies_ms):.1f} ms/句",
+                flush=True,
+            )
 
         matched, total = count_char_matches(pred, gold, ignore_pronouns=False)
         eq_matched, _ = count_char_matches(pred, gold, ignore_pronouns=True)

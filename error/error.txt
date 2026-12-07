@@ -1,0 +1,52 @@
+[colab] Using unique session 'c2757c'.
+╭──────────────────────────────────────────────── Traceback (most recent call last) ────────────────────────────────────────────────╮
+│ C:\Users\lithi\AppData\Roaming\uv\tools\google-colab-cli\Lib\site-packages\colab_cli\commands\execution.py:336 in exec_command    │
+│                                                                                                                                   │
+│   333 │   │   │   )                                                                                                               │
+│   334 │   │   │   state.store.add(s)                                                                                              │
+│   335 │   │   │                                                                                                                   │
+│ ❱ 336 │   │   │   outputs = runtime.execute_code(                                                                                 │
+│   337 │   │   │   │   code,                                                                                                       │
+│   338 │   │   │   │   output_hook=_make_script_output_hook(output_image),                                                         │
+│   339 │   │   │   │   timeout=timeout,                                                                                            │
+│                                                                                                                                   │
+│ C:\Users\lithi\AppData\Roaming\uv\tools\google-colab-cli\Lib\site-packages\colab_cli\runtime.py:259 in execute_code               │
+│                                                                                                                                   │
+│   256 │   │   │   │   │   │   if idx < len(outputs):                                                                              │
+│   257 │   │   │   │   │   │   │   output_hook(outputs[idx])                                                                       │
+│   258 │   │   │                                                                                                                   │
+│ ❱ 259 │   │   │   reply = self._execute_streaming(code, wrapped_output_hook, timeout)                                             │
+│   260 │   │   │   reply_content = reply["content"] if reply else {"status": "error"}                                              │
+│   261 │   │                                                                                                                       │
+│   262 │   │   # If there's an error status but no error in outputs, synthesize one                                                │
+│                                                                                                                                   │
+│ C:\Users\lithi\AppData\Roaming\uv\tools\google-colab-cli\Lib\site-packages\colab_cli\runtime.py:329 in _execute_streaming         │
+│                                                                                                                                   │
+│   326 │   │   │   │   │   return msg                                                                                              │
+│   327 │   │                                                                                                                       │
+│   328 │   │   while True:                                                                                                         │
+│ ❱ 329 │   │   │   msg = next_message(client.get_iopub_msg, "output")                                                              │
+│   330 │   │   │   output_hook(msg)                                                                                                │
+│   331 │   │   │   if (                                                                                                            │
+│   332 │   │   │   │   msg["header"]["msg_type"] == "status"                                                                       │
+│                                                                                                                                   │
+│ C:\Users\lithi\AppData\Roaming\uv\tools\google-colab-cli\Lib\site-packages\colab_cli\runtime.py:310 in next_message               │
+│                                                                                                                                   │
+│   307 │   │   │   │   if deadline is not None:                                                                                    │
+│   308 │   │   │   │   │   left = deadline - time.monotonic()                                                                      │
+│   309 │   │   │   │   │   if left <= 0:                                                                                           │
+│ ❱ 310 │   │   │   │   │   │   raise TimeoutError(                                                                                 │
+│   311 │   │   │   │   │   │   │   f"Timeout waiting for {waiting_for}: no message from "                                          │
+│   312 │   │   │   │   │   │   │   f"the kernel for {timeout:g}s. Use --timeout to allow "                                         │
+│   313 │   │   │   │   │   │   │   "longer silences."                                                                              │
+╰───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+TimeoutError: Timeout waiting for output: no message from the kernel for 30s. Use --timeout to allow longer silences.
+>>> 關閉 Colab 遠端執行階段以節省 GPU 額度...
+[colab] Using unique session 'c2757c'.
+[colab] Stopping session 'c2757c'...
+[colab] Session terminated.
+Exception: C:\visual studio code storage\Project\E2C\scripts\run_phase4_colab.ps1:139
+Line |
+ 139 |      if ($LASTEXITCODE -ne 0) { throw "遠端執行 run_phase4_colab.sh 失敗" }
+     |                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | 遠端執行 run_phase4_colab.sh 失敗

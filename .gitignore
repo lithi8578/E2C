@@ -9,6 +9,7 @@ __pycache__/
 models/*.gguf
 models/*.bin
 results/*.json
+e2c_colab.zip
 
 # Private user datasets (Part B personal conversations)
 data/dev.jsonl
@@ -16,3 +17,8 @@ data/test.jsonl
 data/eval*.jsonl
 data/private*
 data/claude*
+data/partB/*.jsonl
+data/memories/
+
+# Colab 編譯快取（CUDA 版 llama-cpp-python）
+cache/
