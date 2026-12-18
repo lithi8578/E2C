@@ -3,6 +3,7 @@
 #include "clipboard.hpp"
 #include "daemon.hpp"
 #include "keymap.hpp"
+#include "line_editor.hpp"
 #include "models.hpp"
 #include "parser.hpp"
 #include "utf8.hpp"
@@ -320,7 +321,16 @@ void test_daemon_unix_socket_roundtrip() {
 
 } // namespace
 
+void test_line_editor_display_width() {
+    CHECK(utf8_display_width("") == 0);
+    CHECK(utf8_display_width("> u/ jp6") == 8);
+    CHECK(utf8_display_width("你好") == 4);
+    CHECK(utf8_display_width("ㄅㄆ") == 4);
+    CHECK(utf8_display_width("a，b") == 4);
+}
+
 int main() {
+    test_line_editor_display_width();
     test_keymap_and_parser();
     test_osc52_and_traditional_filter();
     test_alignment_and_softmax();

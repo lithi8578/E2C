@@ -3,6 +3,7 @@
 #include "clipboard.hpp"
 #include "daemon.hpp"
 #include "keymap.hpp"
+#include "line_editor.hpp"
 #include "lm_scorer.hpp"
 #include "models.hpp"
 #include "parser.hpp"
@@ -692,16 +693,13 @@ int main(int argc, char** argv) {
         std::cerr << "E2C Native REPL [" << mode
                   << "]（輸入注音亂碼按 Enter，標點/英文用 `...` 包裹，Ctrl+D 離開）\n";
 
-        std::string line;
+        e2c::LineEditor editor;
         while (true) {
-            std::cerr << "> " << std::flush;
-            if (!std::getline(std::cin, line)) {
-                std::cerr << "\n";
-                break;
-            }
-            if (!line.empty() && line.back() == '\r') line.pop_back();
-            if (line.empty()) continue;
-            handle_line(line);
+            auto line = editor.read_line("> ");
+            if (!line) break;
+            if (line->empty()) continue;
+            editor.add_history(*line);
+            handle_line(*line);
         }
         return 0;
     } catch (const std::exception& ex) {

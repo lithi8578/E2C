@@ -236,6 +236,10 @@ def main(argv: list[str] | None = None) -> int:
             f"E2C REPL [{mode}]（輸入注音亂碼按 Enter，標點/英文用 `...` 包裹，Ctrl+D 離開）",
             file=sys.stderr,
         )
+        try:
+            import readline  # noqa: F401  # enables ←/→/Backspace/history editing in input()
+        except ImportError:
+            pass
         while True:
             try:
                 line = input("> ")
