@@ -6,6 +6,7 @@
 #include "line_editor.hpp"
 #include "models.hpp"
 #include "parser.hpp"
+#include "preview.hpp"
 #include "utf8.hpp"
 
 #include <cmath>
@@ -329,8 +330,113 @@ void test_line_editor_display_width() {
     CHECK(utf8_display_width("a，b") == 4);
 }
 
+void test_preview_syllable_validity() {
+    CHECK(is_valid_syllable_keys("u/ "));  // ㄧㄥ
+    CHECK(is_valid_syllable_keys("jp6"));  // ㄨㄣˊ
+    CHECK(is_valid_syllable_keys("1 "));   // ㄅ alone: structurally fine (only two rules)
+    CHECK(is_valid_syllable_keys("mj0 ") == false); // two medials
+    CHECK(is_valid_syllable_keys("1q ") == false);  // two initials
+    CHECK(is_valid_syllable_keys("8u ") == false);  // final before medial
+    CHECK(is_valid_syllable_keys("1m ") );          // ㄅㄩ: exists or not, we don't check
+    CHECK(is_valid_syllable_keys("SU3"));           // upper case is folded like the decoder does
+    std::cout << "[PASS] test_preview_syllable_validity\n";
+}
+
+void test_preview_tokenize() {
+    using K = PreviewToken::Kind;
+    // 你好 `hi` + a pending ㄨㄛ
+    auto t = tokenize_preview("su3cl3`hi`ji");
+    CHECK(t.size() == 4);
+    CHECK(t[0].kind == K::Syllable && t[0].zhuyin == "ㄋㄧˇ" && t[0].begin == 0 && t[0].end == 3);
+    CHECK(t[1].kind == K::Syllable && t[1].zhuyin == "ㄏㄠˇ" && t[1].begin == 3 && t[1].end == 6);
+    CHECK(t[2].kind == K::Literal && t[2].keys == "hi" && t[2].begin == 7 && t[2].end == 9);
+    CHECK(t[3].kind == K::Pending && t[3].zhuyin == "ㄨㄛ" && t[3].begin == 10 && t[3].end == 12);
+    CHECK(decodable_prefix_len(t, "su3cl3`hi`ji") == 10);
+
+    // unknown key closes the open syllable (implicit first tone), then shows as Unknown
+    auto u = tokenize_preview("su=cl3");
+    CHECK(u.size() == 3);
+    CHECK(u[0].kind == K::Syllable && u[0].keys == "su" && !u[0].invalid);
+    CHECK(u[1].kind == K::Unknown && u[1].keys == "=");
+    CHECK(u[2].kind == K::Syllable);
+    CHECK(decodable_prefix_len(u, "su=cl3") == 6);
+
+    // orphan tone keys are Unknown; orphan spaces are plain separators
+    auto o = tokenize_preview("3  su3");
+    CHECK(o.size() == 2 && o[0].kind == K::Unknown && o[1].kind == K::Syllable);
+
+    // invalid pending syllable stays pending but is flagged
+    auto p = tokenize_preview("1q");
+    CHECK(p.size() == 1 && p[0].kind == K::Pending && p[0].invalid);
+
+    // syllable count agrees with the decoder's own split for complete input
+    const std::string line = "u/ jp6gj4y4xj04a83";
+    auto all = tokenize_preview(line);
+    CHECK(all.size() == split_keystrokes_to_syllables(line).size());
+
+    CHECK(tokenize_preview("").empty());
+    CHECK(tokenize_preview("   ").empty());
+    std::cout << "[PASS] test_preview_tokenize\n";
+}
+
+void test_preview_attach_and_render() {
+    const std::string line = "su3cl3`hi`ji";
+    auto t = tokenize_preview(line);
+
+    DecodeResult dec;
+    ChunkResult chunk;
+    chunk.default_text = "你好";
+    chunk.expected_len = 2;
+    dec.segments.emplace_back(chunk);
+    dec.segments.emplace_back(Segment{Segment::Kind::Literal, "hi"});
+    attach_hanzi(t, dec);
+    CHECK(t[0].hanzi == "你" && t[1].hanzi == "好");
+
+    // cursor at the end -> the pending syllable is the one being edited
+    auto plain = render_preview(t, line.size(), PreviewOptions{true, false});
+    CHECK(plain.size() == 2);
+    CHECK(strip_ansi(plain[0]) == "注音：ㄋㄧˇ ㄏㄠˇ hi (ㄨㄛ)");
+    CHECK(strip_ansi(plain[1]) == "預覽：你好hi(ㄨㄛ)");
+    CHECK(plain[0].find("\x1b[7m(ㄨㄛ)") != std::string::npos);    // reverse video survives NO_COLOR
+    CHECK(plain[0].find("\x1b[31") == std::string::npos);            // ...but no colors
+
+    // cursor right after "su3" -> highlight 你 / ㄋㄧˇ, in color mode
+    auto color = render_preview(t, 3, PreviewOptions{true, true});
+    CHECK(color[0].find("\x1b[7mㄋㄧˇ") != std::string::npos);
+    CHECK(color[1].find("\x1b[7m你") != std::string::npos);
+    CHECK(color[0].find("\x1b[2;7mㄨㄛ") == std::string::npos);    // pending is dim, not highlighted
+    CHECK(color[0].find("\x1b[2mㄨㄛ") != std::string::npos);
+
+    // invalid syllable + unknown key, no color
+    auto bad = tokenize_preview("1q =");
+    auto bl = render_preview(bad, 0, PreviewOptions{false, false});
+    CHECK(bl.size() == 1); // --zhuyin-only: no hanzi line
+    CHECK(strip_ansi(bl[0]) == "注音：[ㄅㄆ]! ?");
+    // a dropped invalid syllable (no hanzi) still shows on the hanzi line
+    auto bh = render_preview(bad, 0, PreviewOptions{true, false});
+    CHECK(strip_ansi(bh[1]) == "預覽：[ㄅㄆ]!?");
+
+    // chunk whose length doesn't match: whole text goes to the first syllable
+    auto m = tokenize_preview("su3cl3");
+    DecodeResult dm;
+    ChunkResult cm;
+    cm.default_text = "X";
+    cm.expected_len = 2;
+    cm.length_mismatch = true;
+    dm.segments.emplace_back(cm);
+    attach_hanzi(m, dm);
+    CHECK(m[0].hanzi == "X" && m[1].hanzi.empty());
+
+    CHECK(render_preview({}, 0, PreviewOptions{}).empty());
+    CHECK(utf8_display_width("\x1b[31;7m你\x1b[0m") == 2);
+    std::cout << "[PASS] test_preview_attach_and_render\n";
+}
+
 int main() {
     test_line_editor_display_width();
+    test_preview_syllable_validity();
+    test_preview_tokenize();
+    test_preview_attach_and_render();
     test_keymap_and_parser();
     test_osc52_and_traditional_filter();
     test_alignment_and_softmax();

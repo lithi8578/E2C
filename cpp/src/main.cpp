@@ -7,6 +7,7 @@
 #include "lm_scorer.hpp"
 #include "models.hpp"
 #include "parser.hpp"
+#include "preview.hpp"
 #include "utf8.hpp"
 
 #include <algorithm>
@@ -41,6 +42,7 @@ struct CliOptions {
     int threads = 0;
     int gpu_layers = 0;
     bool zhuyin_only = false;
+    bool no_preview = false;
     std::optional<std::string> lib_path;
     bool verbose = false;
 
@@ -74,6 +76,7 @@ void print_usage() {
         << "      --threads <N>        CPU 執行緒數（預設：自動，最多 6）\n"
         << "      --gpu-layers <N>     卸載至 GPU 層數（預設：0 純 CPU）\n"
         << "      --zhuyin-only        僅輸出大千按鍵對應的注音符號\n"
+        << "      --no-preview         互動模式下不顯示打字時的即時預覽（設 NO_COLOR 則改用文字標記）\n"
         << "      --lib-path <路徑>    手動指定 libchewing.so.3 路徑\n\n"
         << "背景常駐（預設關閉，省記憶體）：\n"
         << "      --daemon             若常駐已啟動則透過 Unix socket 查詢（免冷啟動）\n"
@@ -143,6 +146,8 @@ bool parse_args(int argc, char** argv, CliOptions& opt) {
             opt.gpu_layers = std::stoi(require_val(argv[i]));
         } else if (a == "--zhuyin-only") {
             opt.zhuyin_only = true;
+        } else if (a == "--no-preview") {
+            opt.no_preview = true;
         } else if (a == "--lib-path") {
             opt.lib_path = require_val(argv[i]);
         } else if (a == "--verbose") {
@@ -238,6 +243,27 @@ void print_candidates_detail(const e2c::DecodeResult& res, size_t top_k) {
         }
     }
 }
+
+// "選字中…" status shown on stderr while the LM reranks (interactive preview mode only).
+// Erased before any result is printed, so the scrollback keeps just the input and the result.
+class BusyLine {
+public:
+    BusyLine(bool enabled, bool color) : active_(enabled) {
+        if (active_) std::cerr << (color ? "\x1b[2m選字中…\x1b[0m" : "選字中…") << std::flush;
+    }
+    ~BusyLine() { clear(); }
+    BusyLine(const BusyLine&) = delete;
+    BusyLine& operator=(const BusyLine&) = delete;
+
+    void clear() {
+        if (!active_) return;
+        std::cerr << "\r\x1b[K" << std::flush;
+        active_ = false;
+    }
+
+private:
+    bool active_;
+};
 
 void output_ranked_candidates(
     const std::vector<std::pair<double, std::string>>& cands,
@@ -590,13 +616,21 @@ int main(int argc, char** argv) {
             }
         }
 
+        // Live preview (issue #4): interactive terminal only; pipes keep their exact old behaviour.
+        const bool preview_enabled = !opt.no_preview && isatty(STDIN_FILENO) && isatty(STDERR_FILENO);
+        const char* no_color_env = std::getenv("NO_COLOR"); // https://no-color.org
+        const bool use_color = no_color_env == nullptr || no_color_env[0] == '\0';
+
         std::unique_ptr<e2c::ChewingEngine> engine;
         std::unique_ptr<e2c::LlamaScorer> scorer;
         std::optional<fs::path> model_path;
 
-        if (!daemon_available && !opt.zhuyin_only) {
-            model_path = resolve_or_download_model(opt);
-            engine = std::make_unique<e2c::ChewingEngine>(opt.lib_path);
+        if (!opt.zhuyin_only) {
+            if (!daemon_available) model_path = resolve_or_download_model(opt);
+            // In daemon mode the preview still needs a local libchewing (~6 MB); the LM stays remote.
+            if (!daemon_available || preview_enabled) {
+                engine = std::make_unique<e2c::ChewingEngine>(opt.lib_path);
+            }
             if (model_path.has_value()) {
                 scorer = std::make_unique<e2c::LlamaScorer>(
                     model_path->string(), 512, opt.threads, opt.gpu_layers, opt.prefix, opt.verbose
@@ -628,30 +662,35 @@ int main(int argc, char** argv) {
             }
 
             if (daemon_available) {
-                if (auto resp = e2c::query_daemon_decode(opt.socket_path, line, opt.top_n);
-                    resp.has_value() && resp->ok) {
+                BusyLine busy(preview_enabled, use_color);
+                auto resp = e2c::query_daemon_decode(opt.socket_path, line, opt.top_n);
+                busy.clear();
+                if (resp.has_value() && resp->ok) {
                     output_ranked_candidates(resp->candidates, opt.top_n, opt.copy);
                     return;
                 }
                 std::cerr << "[提示] 常駐連線中斷，改回本機執行。\n";
                 daemon_available = false;
-                if (!engine) {
+                // The engine may already exist (it serves the preview); the LM never does here.
+                if (!scorer) {
                     model_path = resolve_or_download_model(opt);
-                    engine = std::make_unique<e2c::ChewingEngine>(opt.lib_path);
                     if (model_path.has_value()) {
                         scorer = std::make_unique<e2c::LlamaScorer>(
                             model_path->string(), 512, opt.threads, opt.gpu_layers, opt.prefix, opt.verbose
                         );
                     }
                 }
+                if (!engine) engine = std::make_unique<e2c::ChewingEngine>(opt.lib_path);
             }
 
             bool need_cands = opt.show_candidates || (scorer != nullptr);
+            BusyLine busy(preview_enabled && scorer != nullptr, use_color);
             auto res = engine->decode_line(line, need_cands, std::max<size_t>(opt.top_k, 25));
 
             if (scorer) {
                 scorer->clear_cache();
                 auto br = e2c::rerank_decode_result(res, *scorer, beam_cfg);
+                busy.clear();
                 std::vector<std::pair<double, std::string>> pairs;
                 pairs.reserve(br.candidates.size());
                 for (const auto& c : br.candidates) {
@@ -694,6 +733,20 @@ int main(int argc, char** argv) {
                   << "]（輸入注音亂碼按 Enter，標點/英文用 `...` 包裹，Ctrl+D 離開）\n";
 
         e2c::LineEditor editor;
+        if (preview_enabled) {
+            const e2c::PreviewOptions popt{/*show_hanzi=*/engine != nullptr, use_color};
+            editor.set_preview([&engine, popt](std::string_view buf, size_t cursor) {
+                auto tokens = e2c::tokenize_preview(buf);
+                if (tokens.empty()) return std::vector<std::string>{};
+                if (engine) {
+                    // ~10 ms per sentence: cheap enough for every keystroke. The pending
+                    // (toneless) trailing syllable is left out so the preview does not flicker.
+                    const size_t n = e2c::decodable_prefix_len(tokens, buf);
+                    if (n > 0) e2c::attach_hanzi(tokens, engine->decode_line(buf.substr(0, n), false));
+                }
+                return e2c::render_preview(tokens, cursor, popt);
+            });
+        }
         while (true) {
             auto line = editor.read_line("> ");
             if (!line) break;
