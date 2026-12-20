@@ -19,6 +19,7 @@ add_library(e2c_core STATIC
     src/beam_decoder.cpp
     src/daemon.cpp
     src/line_editor.cpp
+    src/preview.cpp
 )
 target_include_directories(e2c_core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src)
 target_link_libraries(e2c_core PUBLIC ${CMAKE_DL_LIBS})

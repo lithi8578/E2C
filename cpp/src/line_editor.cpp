@@ -5,6 +5,7 @@
 #include <cerrno>
 #include <cstdint>
 #include <iostream>
+#include <poll.h>
 #include <sys/ioctl.h>
 #include <termios.h>
 #include <unistd.h>
@@ -63,6 +64,13 @@ int read_byte() {
     }
 }
 
+// True when more keystrokes are already waiting (fast typing or a paste): the redraw, and the
+// preview decode it triggers, can be skipped until the input queue drains.
+bool input_pending() {
+    pollfd pfd{kInFd, POLLIN, 0};
+    return ::poll(&pfd, 1, 0) > 0 && (pfd.revents & POLLIN) != 0;
+}
+
 size_t terminal_columns() {
     winsize ws{};
     if (ioctl(kOutFd, TIOCGWINSZ, &ws) == 0 && ws.ws_col > 0) return ws.ws_col;
@@ -113,8 +121,12 @@ struct EditState {
     std::string buf;
     size_t pos = 0;          // byte offset of the cursor, always on a char boundary
     size_t cursor_row = 0;   // rows between the prompt's first row and the cursor (as last drawn)
+    const PreviewFn* preview = nullptr;
 
-    void refresh() {
+    // Redraws the prompt + buffer, then (optionally) the preview lines below it, and puts the
+    // cursor back. Everything under the prompt is erased first with ESC[J, so stale preview
+    // rows from the previous draw disappear too.
+    void refresh(bool with_preview = true) {
         const size_t cols = terminal_columns();
         const size_t total = utf8_display_width(prompt) + utf8_display_width(buf);
         const size_t at = utf8_display_width(prompt) + utf8_display_width(std::string_view(buf).substr(0, pos));
@@ -129,9 +141,27 @@ struct EditState {
         if (total > 0 && total % cols == 0) {
             out += "\r\n"; // terminal leaves the cursor in a pending-wrap state; force the new row
         }
+
+        size_t bottom_row = end_row; // row the terminal cursor is on after everything is written
+        if (with_preview && preview != nullptr && *preview) {
+            std::vector<std::string> lines;
+            try {
+                lines = (*preview)(buf, pos);
+            } catch (...) {
+                lines.clear(); // a failing preview must never break line editing
+            }
+            for (const auto& line : lines) {
+                const size_t w = utf8_display_width(line);
+                out += "\r\n\x1b[0m";
+                out += line;
+                out += "\x1b[0m";
+                bottom_row += 1 + (w == 0 ? 0 : (w - 1) / cols);
+            }
+        }
+
         const size_t target_row = at / cols;
         const size_t target_col = at % cols;
-        if (end_row > target_row) out += "\x1b[" + std::to_string(end_row - target_row) + "A";
+        if (bottom_row > target_row) out += "\x1b[" + std::to_string(bottom_row - target_row) + "A";
         out += "\r";
         if (target_col > 0) out += "\x1b[" + std::to_string(target_col) + "C";
         cursor_row = target_row;
@@ -158,6 +188,12 @@ size_t utf8_display_width(std::string_view s) {
     size_t width = 0;
     size_t i = 0;
     while (i < s.size()) {
+        if (s[i] == '\x1b' && i + 1 < s.size() && s[i + 1] == '[') { // CSI: ESC [ params final
+            i += 2;
+            while (i < s.size() && !(s[i] >= 0x40 && s[i] <= 0x7E)) ++i;
+            ++i;
+            continue;
+        }
         size_t len = utf8_char_byte_len(static_cast<unsigned char>(s[i]));
         if (i + len > s.size()) len = s.size() - i;
         width += codepoint_width(decode_codepoint(s, i, len));
@@ -181,6 +217,7 @@ std::optional<std::string> LineEditor::read_line(std::string_view prompt) {
 
     EditState st;
     st.prompt = prompt;
+    st.preview = &preview_;
     size_t hist_idx = history_.size();
     std::string scratch; // the line being edited before browsing history
 
@@ -209,7 +246,7 @@ std::optional<std::string> LineEditor::read_line(std::string_view prompt) {
             case '\r':
             case '\n':
                 st.pos = st.buf.size();
-                st.refresh();
+                st.refresh(/*with_preview=*/false); // the preview is transient: leave only the input
                 write_all("\r\n");
                 return st.buf;
 
@@ -309,7 +346,7 @@ std::optional<std::string> LineEditor::read_line(std::string_view prompt) {
                 }
                 break;
         }
-        st.refresh();
+        if (!input_pending()) st.refresh();
     }
 }
 
